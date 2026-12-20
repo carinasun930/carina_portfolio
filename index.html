@@ -175,6 +175,50 @@
   .footer-copy{font-size:.8rem;color:rgba(255,255,255,.3);}
   .footer-brand{font-family:'DM Serif Display',serif;font-size:1rem;color:rgba(255,255,255,.4);}
 
+
+  /* REDESIGN */
+  .progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:200;}
+  .nav-links a.active{color:var(--accent);}
+  .hero-hi{font-family:'DM Serif Display',serif;font-style:italic;font-size:1.5rem;color:var(--accent);margin-bottom:10px;}
+  .hero h1{font-size:clamp(2.4rem,4.2vw,4.2rem);}
+  .hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px;padding-top:28px;border-top:1px solid rgba(124,111,205,.18);}
+  .hero-stats b{display:block;font-family:'DM Serif Display',serif;font-weight:400;font-size:1.9rem;line-height:1.1;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+  .hero-stats span{font-size:.8rem;color:var(--mid);line-height:1.4;display:block;margin-top:4px;}
+  .how{background:var(--cream);}
+  .how-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;max-width:1100px;margin:48px auto 0;counter-reset:how;}
+  .how-card{position:relative;background:#fff;border:1px solid rgba(124,111,205,.15);border-radius:22px;padding:30px;transition:transform .3s,box-shadow .3s;}
+  .how-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(124,111,205,.12);}
+  .how-n{font-family:'DM Serif Display',serif;font-size:1.5rem;color:var(--dark);margin-bottom:10px;}
+  .how-n::before{counter-increment:how;content:counter(how);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--grad);color:#fff;font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:700;margin-right:12px;vertical-align:middle;}
+  .how-card p{color:var(--mid);font-size:.92rem;line-height:1.7;}
+  .exp-list{position:relative;}
+  .exp-list::before{content:'';position:absolute;top:44px;bottom:44px;left:200px;width:2px;background:linear-gradient(var(--accent),rgba(192,132,252,.15));}
+  .exp-item{position:relative;}
+  .exp-item::before{content:'';position:absolute;top:42px;left:195px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--accent);z-index:1;}
+  .exp-item:first-child::before{background:var(--accent);box-shadow:0 0 0 6px rgba(124,111,205,.18);}
+  .play{background:var(--dark);color:#fff;}
+  .play .section-label{color:var(--accent2);}
+  .play .section-title{color:#fff;}
+  .play-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;align-items:center;max-width:1100px;margin:0 auto;}
+  .play-text{color:rgba(255,255,255,.75);line-height:1.75;margin-bottom:26px;max-width:46ch;}
+  .play-link{display:inline-block;border-color:var(--accent2);color:#fff;}
+  .play-note{font-size:.78rem;color:rgba(255,255,255,.45);margin-top:16px;}
+  .play-box{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:28px;}
+  .play-box label{display:flex;justify-content:space-between;font-size:.88rem;font-weight:600;color:rgba(255,255,255,.85);margin-top:10px;}
+  .play-box input[type=range]{width:100%;accent-color:var(--accent2);height:30px;}
+  .play-chk{justify-content:flex-start!important;gap:12px;align-items:center;min-height:44px;margin-top:14px!important;cursor:pointer;}
+  .play-chk input{width:20px;height:20px;accent-color:#ef6b6b;flex:none;}
+  .play-out{margin-top:18px;border-radius:16px;padding:18px 20px;transition:background .3s;}
+  .play-out b{display:block;font-family:'DM Serif Display',serif;font-weight:400;font-size:1.7rem;}
+  .play-out span{font-size:.88rem;opacity:.9;}
+  .play-out.go{background:#2f9e6b;}.play-out.maybe{background:#d9822b;}.play-out.no{background:#d64545;}
+  .proj-link{position:relative;}
+  .proj-link::after{content:'';position:absolute;inset:-1px;border-radius:24px;padding:1.5px;background:var(--grad);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s;pointer-events:none;}
+  .proj-link:hover::after{opacity:1;}
+  a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent2);outline-offset:3px;}
+  @media(max-width:1000px){.how-grid{grid-template-columns:1fr;}.play-inner{grid-template-columns:1fr;gap:32px;}}
+  @media(max-width:680px){.hero-stats{grid-template-columns:1fr;gap:14px;}.exp-list::before,.exp-item::before{display:none;}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}html{scroll-behavior:auto;}}
   @media(max-width:1000px){
     .hero-inner{grid-template-columns:1fr;padding:0 32px;}
     .hero-content{padding-right:0;}
@@ -199,12 +243,14 @@
 <body>
 
 <!-- NAV -->
+<div class="progress" aria-hidden="true"></div>
 <nav>
   <a href="#" class="logo">Carina<span>.</span></a>
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
     <li><a href="#tutoring">Teaching</a></li>
     <li><a href="#research">Research</a></li>
     <li><a href="#contact">Contact</a></li>
@@ -217,12 +263,17 @@
   <div class="hero-inner">
     <div class="hero-content">
       <div class="hero-tag">Open to new opportunities · December 2026</div>
-      <h1>Hi, I'm <em>Carina Sun.</em></h1>
-      <h1>Data Scientist &amp;<br/>AI Engineer &amp;<br/>From Psychology.</h1>
-      <p class="hero-sub">I specialize in agentic AI systems, LLM pipelines, and scalable analytics — blending behavioral science with applied machine learning to build human-centered AI.</p>
+      <div class="hero-hi">Hi, I'm Carina Sun.</div>
+      <h1>I learn how a team <em>actually works,</em> then build the AI they'll use.</h1>
+      <p class="hero-sub">Data scientist and AI engineer with a psychology background. As Bid Capture Technology Lead at Amazon, I build AI agents that help proposal teams decide which deals to pursue and answer them faster.</p>
       <div class="hero-btns">
-        <a href="#experience" class="btn-primary">View My Work</a>
+        <a href="#projects" class="btn-primary">See Case Studies</a>
         <a href="#contact" class="btn-secondary">Contact Me</a>
+      </div>
+      <div class="hero-stats">
+        <div><b class="count">&lt;8 wks</b><span>to build and deploy a bid/no-bid agent</span></div>
+        <div><b class="count">~20 min</b><span>to draft a 100+ question RFx</span></div>
+        <div><b class="count">100+</b><span>grad students taught machine learning</span></div>
       </div>
     </div>
     <div class="hero-photo-col">
@@ -243,8 +294,8 @@
       <div class="section-label">About Me</div>
       <h2 class="section-title">Where Data Meets <em>Human Insight</em></h2>
       <div class="about-text">
-        <p>I'm a Data Scientist & AI Engineer completing my Master's in Data Science at NYU, with a background in rigorous quantitative methods and the psychological nuances of human behavior.</p>
-        <p>My work spans production ETL systems at Amazon, multi-agent AI architectures at the United Nations, and ML research on large language models — always with an emphasis on building systems that are not just powerful, but purposeful.</p>
+        <p>I'm a Data Scientist & AI Engineer with a Master's in Data Science from NYU and an honors degree in Psychology, so I care as much about how people make decisions as about the models behind them.</p>
+        <p>My work spans AI agents and leadership dashboards for Amazon Business proposal teams, a multi-agent analytics system for the United Nations, and ML research on large language models — always with an emphasis on building systems that are not just powerful, but purposeful.</p>
         <p>My psychology background gives me an edge in designing models that account for behavioral patterns, not just data patterns.</p>
       </div>
     </div>
@@ -278,6 +329,19 @@
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- HOW I WORK -->
+<section class="how" id="how">
+  <div class="section-center">
+    <div class="section-label">How I Work</div>
+    <h2 class="section-title">Psychology First, <em>Then Code</em></h2>
+  </div>
+  <div class="how-grid">
+    <div class="how-card"><div class="how-n">Listen</div><p>I interview the people doing the work and map the decision they actually make. That's how a manager's comment about waiting on a separate tool turned into a faster bid review.</p></div>
+    <div class="how-card"><div class="how-n">Build</div><p>I prototype fast and demo early, split into parts that can be tested on their own, so feedback arrives while it's still cheap to change course.</p></div>
+    <div class="how-card"><div class="how-n">Get it used</div><p>I pilot with real users, keep a person in charge of the final call, and measure whether the tool changes how the work gets done.</p></div>
   </div>
 </section>
 
@@ -379,6 +443,26 @@
           <div class="exp-stat"><span class="exp-stat-num">↑12%</span><span class="exp-stat-label">ROI Improvement</span></div>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLAYGROUND -->
+<section class="play" id="play">
+  <div class="play-inner">
+    <div>
+      <div class="section-label">Try It</div>
+      <h2 class="section-title">Bid or <em>no-bid?</em></h2>
+      <p class="play-text">One idea from my Deal Engine work: a great overall score shouldn't hide a deal-breaker. Move the sliders, then switch on the blocker.</p>
+      <a class="btn-secondary play-link" href="projects/deal-engine.html#demo">Open the full demo →</a>
+      <p class="play-note">Sample numbers for illustration only.</p>
+    </div>
+    <div class="play-box">
+      <label for="pl-price">Pricing <b id="pl-price-v"></b></label><input type="range" id="pl-price" min="0" max="100" value="80"/>
+      <label for="pl-cov">Catalog coverage <b id="pl-cov-v"></b></label><input type="range" id="pl-cov" min="0" max="100" value="90"/>
+      <label for="pl-comp">Compliance <b id="pl-comp-v"></b></label><input type="range" id="pl-comp" min="0" max="100" value="85"/>
+      <label class="play-chk"><input type="checkbox" id="pl-block"/> Customer requires an in-state warehouse we don't have</label>
+      <div class="play-out" id="pl-out" aria-live="polite"></div>
     </div>
   </div>
 </section>
@@ -519,7 +603,7 @@
       <div class="form-group"><label>Email</label><input type="email" name="email" placeholder="your@email.com"/></div>
     </div>
     <div class="form-group"><label>Subject</label><input type="text" name="subject" placeholder="Opportunity, collaboration, etc."/></div>
-    <div class="form-group"><label>Message</label><textarea placeholder="Tell me about the role or project..."></textarea></div>
+    <div class="form-group"><label>Message</label><textarea name="message" placeholder="Tell me about the role or project..."></textarea></div>
     <button type="submit" class="submit-btn">Send Message ✦</button>
   </form>
   <div class="contact-links">
@@ -545,10 +629,45 @@ function handleSubmit(e){
 const obs=new IntersectionObserver(entries=>{
   entries.forEach(el=>{if(el.isIntersecting){el.target.style.opacity=1;el.target.style.transform='translateY(0)';}});
 },{threshold:0.08});
-document.querySelectorAll('.exp-item,.proj-card,.skill-card,.tutor-card,.research-link').forEach(el=>{
+document.querySelectorAll('.exp-item,.proj-card,.skill-card,.tutor-card,.research-link,.how-card').forEach(el=>{
   el.style.opacity=0;el.style.transform='translateY(22px)';el.style.transition='opacity .5s ease,transform .5s ease';
   obs.observe(el);
 });
+
+{
+const prog=document.querySelector('.progress');
+const links=[...document.querySelectorAll('.nav-links a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+function onScroll(){
+  const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  let cur=null;secs.forEach(s=>{if(s.getBoundingClientRect().top<140)cur=s.id});
+  links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cobs=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;cobs.unobserve(e.target);
+  const el=e.target,txt=el.textContent,m=txt.match(/^(\D*)(\d+)(\D*)$/);
+  if(!m||reduce)return;
+  const end=+m[2],t0=performance.now();
+  const step=t=>{const k=Math.min(1,(t-t0)/900),v=Math.round(end*(1-Math.pow(1-k,3)));el.textContent=m[1]+v+m[3];if(k<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+}),{threshold:.6});
+document.querySelectorAll('.exp-stat-num,.hero-stats b').forEach(el=>cobs.observe(el));
+
+const $=id=>document.getElementById(id);
+function play(){
+  const p=+$('pl-price').value,c=+$('pl-cov').value,k=+$('pl-comp').value,blk=$('pl-block').checked;
+  $('pl-price-v').textContent=p;$('pl-cov-v').textContent=c;$('pl-comp-v').textContent=k;
+  const sc=Math.round(p*.4+c*.35+k*.25),o=$('pl-out');
+  if(blk){o.className='play-out no';o.innerHTML='<b>No-bid</b><span>Score '+sc+', but the blocker overrides it. One deal-breaker can\'t be averaged away.</span>'}
+  else if(sc>=75){o.className='play-out go';o.innerHTML='<b>Bid</b><span>Score '+sc+' with no blockers. On to human review.</span>'}
+  else if(sc>=60){o.className='play-out maybe';o.innerHTML='<b>Review</b><span>Score '+sc+'. Look at the weakest area before deciding.</span>'}
+  else{o.className='play-out no';o.innerHTML='<b>Lean no-bid</b><span>Score '+sc+'. Pricing or coverage needs a closer look.</span>'}
+}
+['pl-price','pl-cov','pl-comp','pl-block'].forEach(id=>$(id).addEventListener('input',play));play();
+}
 </script>
 </body>
 </html>
