@@ -7,11 +7,12 @@
 <meta name="description" content="Case study: DraftRFx, a retrieval agent Carina Sun built at Amazon Business that drafts answers to 100+ question RFx questionnaires. Overview, pipeline, live BM25 demo with sample data, analysis approach and SOP."/>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="case.css"/>
+<script src="../js/theme.js"></script>
 <style>
 .q{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;background:var(--cream)}
-.q.on{border-color:var(--accent);background:#fff}
+.q.on{border-color:var(--accent);background:var(--surface)}
 .qh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;cursor:pointer;font-weight:600}
-.cand{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:10px;border:1px solid var(--line);margin-top:8px;background:#fff;cursor:pointer}
+.cand{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:10px;border:1px solid var(--line);margin-top:8px;background:var(--surface);cursor:pointer}
 .cand:hover{border-color:var(--accent)}
 .cand input{margin-top:4px;width:18px;height:18px;accent-color:var(--accent);flex:none}
 .cand small{display:block;color:var(--mid);font-size:.78rem}
@@ -20,7 +21,7 @@ mark{background:#efe9ff;color:inherit;border-radius:3px;padding:0 2px}
 </head>
 <body>
 <header class="top">
-  <div class="top-in"><a class="logo" href="../index.html">Carina<span>.</span></a><a class="back" href="../index.html#projects">← All projects</a></div>
+  <div class="top-in"><a class="logo" href="../index.html">Carina<span>.</span></a><div class="top-r"><a class="back" href="../index.html#projects">← All projects</a><button type="button" class="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false"><svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></button></div></div>
   <nav class="toc" aria-label="Sections">
     <a href="#overview">Overview</a><a href="#how">How it works</a><a href="#demo">Demo</a><a href="#analysis">Analysis</a><a href="#sop">SOP</a><a href="#results">Results</a>
   </nav>

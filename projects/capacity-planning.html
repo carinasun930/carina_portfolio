@@ -7,19 +7,20 @@
 <meta name="description" content="Case study: a Python capacity-planning prototype Carina Sun built at Amazon Business to estimate how much more proposal work a team can take on. Overview, model, interactive scenario demo with sample data, backtest design and SOP."/>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="case.css"/>
+<script src="../js/theme.js"></script>
 <style>
 .wk{display:grid;grid-template-columns:70px minmax(0,1fr) 90px;gap:10px;align-items:center;margin:8px 0;font-size:.88rem}
 .wk .track{position:relative;height:26px;background:var(--light);border-radius:8px;overflow:hidden}
 .wk .load{position:absolute;inset:0 auto 0 0;background:var(--grad);border-radius:8px;transition:width .3s}
 .wk .load.over{background:var(--bad)}
-.wk .cap{position:absolute;top:-2px;bottom:-2px;width:3px;background:var(--dark)}
+.wk .cap{position:absolute;top:-2px;bottom:-2px;width:3px;background:var(--night)}
 .wk b{text-align:right}
 .big{font-family:'DM Serif Display',serif;font-size:2.4rem;line-height:1.1;color:var(--accent)}
 </style>
 </head>
 <body>
 <header class="top">
-  <div class="top-in"><a class="logo" href="../index.html">Carina<span>.</span></a><a class="back" href="../index.html#projects">← All projects</a></div>
+  <div class="top-in"><a class="logo" href="../index.html">Carina<span>.</span></a><div class="top-r"><a class="back" href="../index.html#projects">← All projects</a><button type="button" class="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false"><svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></button></div></div>
   <nav class="toc" aria-label="Sections">
     <a href="#overview">Overview</a><a href="#how">How it works</a><a href="#demo">Demo</a><a href="#analysis">Analysis</a><a href="#sop">SOP</a><a href="#results">Status</a>
   </nav>
