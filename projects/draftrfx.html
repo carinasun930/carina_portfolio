@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DraftRFx: RFx response agent | Carina Sun</title>
+<meta name="description" content="Case study: DraftRFx, a retrieval agent Carina Sun built at Amazon Business that drafts answers to 100+ question RFx questionnaires. Overview, pipeline, live BM25 demo with sample data, analysis approach and SOP."/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="case.css"/>
+<style>
+.q{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;background:var(--cream)}
+.q.on{border-color:var(--accent);background:#fff}
+.qh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;cursor:pointer;font-weight:600}
+.cand{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:10px;border:1px solid var(--line);margin-top:8px;background:#fff;cursor:pointer}
+.cand:hover{border-color:var(--accent)}
+.cand input{margin-top:4px;width:18px;height:18px;accent-color:var(--accent);flex:none}
+.cand small{display:block;color:var(--mid);font-size:.78rem}
+mark{background:#efe9ff;color:inherit;border-radius:3px;padding:0 2px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in"><a class="logo" href="../index.html">Carina<span>.</span></a><a class="back" href="../index.html#projects">← All projects</a></div>
+  <nav class="toc" aria-label="Sections">
+    <a href="#overview">Overview</a><a href="#how">How it works</a><a href="#demo">Demo</a><a href="#analysis">Analysis</a><a href="#sop">SOP</a><a href="#results">Results</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="kicker">Amazon Business · Bid Capture Technology Lead · 2026</span>
+    <h1>DraftRFx: a first draft of a <em>100-question</em> RFx in about 20 minutes</h1>
+    <p class="lede">Customer questionnaires arrive as Excel files with a hundred or more questions, most of which the team has answered before. DraftRFx finds the best past answers for every question, lets a reviewer choose, and writes the approved answers back into the customer's own file.</p>
+    <div class="facts">
+      <div class="fact"><b>3–7 days → ~20 min</b><span>for a first draft</span></div>
+      <div class="fact"><b>100+</b><span>questions per questionnaire</span></div>
+      <div class="fact"><b>900+</b><span>Q&amp;A pairs in the content library</span></div>
+      <div class="fact"><b>Top 5</b><span>suggested answers per question</span></div>
+    </div>
+    <div class="meta"><span class="tag">Python</span><span class="tag">BM25</span><span class="tag">JSON</span><span class="tag">Excel automation</span><span class="tag">Human in the loop</span></div>
+  </div>
+
+  <section class="blk" id="overview">
+    <div class="lbl">Overview</div>
+    <h2>Answering the same questions, again and again</h2>
+    <p>An RFx questionnaire asks about certifications, delivery, returns, invoicing, sustainability, security and more. The proposal team had good answers to most of these already, spread across past submissions. Finding and adapting them for every new questionnaire took three to seven days.</p>
+    <p>Two constraints shaped the design. Customers want their own file back in their own format, so the tool couldn't just produce a new document. And the answers are commitments, so a person has to approve every one.</p>
+  </section>
+
+  <section class="blk" id="how">
+    <div class="lbl">How it works</div>
+    <h2>Parse, retrieve, choose, write back</h2>
+    <div class="flow">
+      <div class="step"><b>Parse</b><p>Read the customer's Excel file and find the cells that hold questions.</p></div>
+      <div class="step"><b>Template</b><p>Store each question and its answer cell in a JSON template.</p></div>
+      <div class="step"><b>Retrieve</b><p>Rank 900+ library Q&amp;A pairs with BM25 and keep the top 5 per question.</p></div>
+      <div class="step"><b>Review</b><p>A reviewer picks one, edits it, or writes their own.</p></div>
+      <div class="step"><b>Write back</b><p>Python puts approved answers into the original file, keeping its format.</p></div>
+    </div>
+    <h3>Why BM25</h3>
+    <ul>
+      <li><b>Procurement language is literal.</b> Certification names, product terms and policy words matter, and keyword ranking handles exact terms well.</li>
+      <li><b>No training needed.</b> It works on the existing library from day one.</li>
+      <li><b>Easy to explain.</b> Reviewers can see which words matched, which builds trust.</li>
+    </ul>
+  </section>
+
+  <section class="blk" id="demo">
+    <div class="lbl">Interactive demo</div>
+    <h2>Draft a questionnaire</h2>
+    <p>This runs real BM25 ranking in your browser over a small sample library. Open a question, pick a suggested answer, and see the filled questionnaire build up. You can also type your own question.</p>
+    <p class="note">Sample library and questions made up for this demo. They are not Amazon content or customer data.</p>
+    <div class="demo">
+      <div class="demo-grid">
+        <div>
+          <h3 style="margin-top:0">Customer questionnaire</h3>
+          <div id="qs"></div>
+          <label for="own" style="margin-top:14px">Or try your own question</label>
+          <div class="row" style="margin-top:6px"><input type="text" id="own" placeholder="e.g. Do you offer next-day delivery?"/><button id="add" type="button">Add</button></div>
+        </div>
+        <div>
+          <h3 style="margin-top:0">Written back to the customer's file</h3>
+          <div class="scroll"><table><thead><tr><th>#</th><th>Question</th><th>Answer</th></tr></thead><tbody id="out"></tbody></table></div>
+          <div class="row"><span class="small" id="done"></span><button class="ghost" id="copy" type="button">Copy answers</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="analysis">
+    <div class="lbl">Analysis</div>
+    <h2>How I judge whether it works</h2>
+    <div class="two">
+      <div class="card">
+        <h3>What I measure</h3>
+        <ul>
+          <li><b>Time to first draft</b> for a whole questionnaire, compared with the manual process.</li>
+          <li><b>Hit rate in the top 5:</b> the share of questions where a reviewer accepts one of the suggestions.</li>
+          <li><b>Edit effort:</b> how much reviewers change an accepted answer before approving it.</li>
+          <li><b>Write-back accuracy:</b> every approved answer lands in the right cell, with formatting intact.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Where it struggles</h3>
+        <ul>
+          <li><b>New questions</b> with no similar answer in the library. Reviewers write these, and they're added to the library afterward.</li>
+          <li><b>Outdated answers</b> that still rank well. Library entries need an owner and a review date.</li>
+          <li><b>Paraphrases</b> that share few words with the library. A hybrid of BM25 and embeddings is the natural next step.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk sop" id="sop">
+    <div class="lbl">SOP</div>
+    <h2>Standard operating procedure: drafting an RFx response</h2>
+    <p class="note">A general guide written from my own description of the workflow, not Amazon's internal SOP.</p>
+    <div class="two">
+      <div>
+        <h3>Procedure</h3>
+        <ol>
+          <li><b>Receive the questionnaire.</b> Save the customer's original file without changing its layout.</li>
+          <li><b>Upload it.</b> DraftRFx detects the question cells. Check the count against the file and fix any missed cells.</li>
+          <li><b>Review each question.</b> Pick one of the top 5 answers, edit it, or write a new one.</li>
+          <li><b>Route sensitive answers.</b> Send pricing, legal, compliance and security answers to the right expert before approving them.</li>
+          <li><b>Write back.</b> Export the approved answers into the original file.</li>
+          <li><b>Final check.</b> Confirm every question has an answer, dates and names are current, and the format matches what the customer sent.</li>
+          <li><b>Grow the library.</b> Add new approved answers so the next questionnaire goes faster.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Roles</h3>
+        <div class="scroll"><table><thead><tr><th>Role</th><th>Responsibility</th></tr></thead><tbody>
+          <tr><td>Proposal writer</td><td>Runs the draft and chooses answers</td></tr>
+          <tr><td>Subject expert</td><td>Approves pricing, legal and compliance answers</td></tr>
+          <tr><td>Proposal manager</td><td>Signs off the final submission</td></tr>
+          <tr><td>Library owner</td><td>Keeps answers current and retires old ones</td></tr>
+        </tbody></table></div>
+        <h3>Rules</h3>
+        <ul>
+          <li>No answer is submitted without human approval.</li>
+          <li>The customer's file format is never changed.</li>
+          <li>Library answers carry an owner and a review date.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="results">
+    <div class="lbl">Results and reflection</div>
+    <h2>What changed</h2>
+    <ul>
+      <li>First drafts in about 20 minutes instead of 3 to 7 days.</li>
+      <li>Now in pilot with 3 users on the proposal team.</li>
+    </ul>
+    <p>The most useful decision was keeping the customer's own file as the output. It removed a whole reformatting step and made the tool easy to adopt.</p>
+    <h3>More Amazon Business work</h3>
+    <div class="next">
+      <a href="deal-engine.html"><small>Case study</small><br/>Deal Engine: a bid/no-bid agent that puts the deal-breaker first</a>
+      <a href="capacity-planning.html"><small>Case study</small><br/>Capacity planning: how much more work can the team take on?</a>
+      <a href="leadership-dashboards.html"><small>Case study</small><br/>Leadership dashboards for win/loss and capability gaps</a>
+    </div>
+  </section>
+</main>
+<footer>© 2026 Carina Sun</footer>
+
+<script>
+{
+const LIB=[
+ ['Do you offer next-day delivery?','Yes. Most in-stock items ship with next-day delivery to eligible addresses, and delivery dates are shown at checkout.'],
+ ['What are your standard delivery times?','Standard delivery is two to five business days, depending on the item and the delivery address.'],
+ ['Can you deliver to multiple locations?','Yes. Orders can ship to any number of addresses, and each location can have its own shipping address on file.'],
+ ['What is your return policy?','Most items can be returned within 30 days of delivery. Returns are started online and a prepaid label is provided.'],
+ ['How do you handle damaged or defective items?','Damaged or defective items can be replaced or refunded. Customers report the problem online and we arrange a replacement or pickup.'],
+ ['Do you accept purchase cards (P-cards)?','Yes. Purchase cards are accepted, and approvals and spending limits can be set per buyer.'],
+ ['Can you invoice monthly?','Yes. Consolidated monthly invoicing is available, with invoices sent by email or through an e-procurement system.'],
+ ['What payment terms do you offer?','Pay-by-invoice is available with net 30 payment terms for eligible organizations.'],
+ ['Do you integrate with e-procurement systems?','Yes. Punchout integration is supported with common e-procurement systems so buyers can shop from their existing tool.'],
+ ['How do you protect customer data?','Customer data is encrypted in transit and at rest, and access is restricted to authorized personnel.'],
+ ['Do you have a sustainability program?','Yes. Buyers can filter for products with sustainability certifications and track purchases of certified items.'],
+ ['Can you report on diverse supplier spend?','Yes. Reports show spend with certified diverse sellers so organizations can track their supplier diversity goals.'],
+ ['What reporting do you provide?','Spend reports by buyer, category and time period can be downloaded or scheduled.'],
+ ['Can you set approval workflows?','Yes. Multi-level approval workflows can be set by order value, category or buyer group.'],
+ ['Do you offer volume or tiered pricing?','Yes. Quantity discounts and tiered pricing are available on many items, and pricing is shown before purchase.'],
+ ['Who will be our account contact?','A dedicated account team supports onboarding, training and ongoing questions.'],
+ ['What training do you provide for buyers?','Onboarding includes live training sessions for administrators and buyers, plus on-demand guides.'],
+ ['Do you hold any security certifications?','Security practices are independently audited. Certification details are provided on request under the appropriate agreement.']
+];
+const QS=['What are your delivery times to our schools?','Describe your return process for unwanted items.','Can buyers pay with a purchasing card?','Explain how your platform connects with our procurement system.','What reports can we get on spending with diverse suppliers?','How is our data kept secure?'];
+const stop=new Set('a an and are as at be by can do does for from how in is it of on or our the to we what with you your yours describe explain'.split(' '));
+const tok=t=>t.toLowerCase().replace(/[^a-z0-9\s-]/g,' ').split(/\s+/).filter(w=>w&&!stop.has(w)).map(w=>w.replace(/ies$/,'y').replace(/ery$/,'er').replace(/(ing|ed)$/,'').replace(/s$/,''));
+const docs=LIB.map(d=>tok(d[0]+' '+d[1]));
+const N=docs.length,avg=docs.reduce((a,d)=>a+d.length,0)/N,df={};
+docs.forEach(d=>new Set(d).forEach(w=>df[w]=(df[w]||0)+1));
+function bm25(q){const qt=tok(q),k1=1.5,b=.75;return docs.map((d,i)=>{let s=0;qt.forEach(w=>{if(!df[w])return;const f=d.filter(x=>x===w).length;if(!f)return;const idf=Math.log(1+(N-df[w]+.5)/(df[w]+.5));s+=idf*f*(k1+1)/(f+k1*(1-b+b*d.length/avg))});return{i,s,hit:qt.filter(w=>d.includes(w))}}).filter(r=>r.s>0).sort((a,b)=>b.s-a.s).slice(0,5)}
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const st=QS.map(q=>({q,pick:null}));let open=0;
+const $=id=>document.getElementById(id);
+function hl(text,hits){return esc(text).replace(/[A-Za-z0-9-]+/g,w=>hits.includes(tok(w)[0])?`<mark>${w}</mark>`:w)}
+function draw(){
+  $('qs').innerHTML=st.map((x,n)=>{const res=n===open?bm25(x.q):[];return `<div class="q ${n===open?'on':''}"><div class="qh" data-n="${n}" role="button" tabindex="0"><span>${n+1}. ${esc(x.q)}</span><span class="pill ${x.pick!==null?'ok':'warn'}">${x.pick!==null?'Answered':'Open'}</span></div>${n===open?(res.length?res.map(r=>`<label class="cand"><input type="radio" name="p${n}" value="${r.i}" ${x.pick===r.i?'checked':''}/><span>${hl(LIB[r.i][1],r.hit)}<small>Library question: ${esc(LIB[r.i][0])} · BM25 ${r.s.toFixed(2)}</small></span></label>`).join(''):'<p class="small" style="margin-top:8px">No library answer matches. A reviewer would write this one, then add it to the library.</p>'):''}</div>`}).join('');
+  document.querySelectorAll('.qh').forEach(h=>{const go=()=>{open=+h.dataset.n;draw()};h.addEventListener('click',go);h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+  document.querySelectorAll('.cand input').forEach(r=>r.addEventListener('change',()=>{st[open].pick=+r.value;const nx=st.findIndex(x=>x.pick===null);if(nx>=0)open=nx;draw()}));
+  $('out').innerHTML=st.map((x,n)=>`<tr><td>${n+1}</td><td>${esc(x.q)}</td><td>${x.pick!==null?esc(LIB[x.pick][1]):'<span class="small">Waiting for review</span>'}</td></tr>`).join('');
+  const d=st.filter(x=>x.pick!==null).length;$('done').textContent=`${d} of ${st.length} answered`;
+}
+$('add').addEventListener('click',()=>{const v=$('own').value.trim();if(!v)return;st.push({q:v,pick:null});open=st.length-1;$('own').value='';draw()});
+$('own').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('add').click()}});
+$('copy').addEventListener('click',async()=>{const t=st.map((x,n)=>`${n+1}. ${x.q}\n${x.pick!==null?LIB[x.pick][1]:'(not answered)'}`).join('\n\n');try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied'}catch(e){$('copy').textContent='Copy not available'}setTimeout(()=>$('copy').textContent='Copy answers',2000)});
+draw();
+}
+</script>
+</body>
+</html>

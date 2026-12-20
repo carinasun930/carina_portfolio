@@ -147,6 +147,13 @@
   .proj-desc{font-size:.87rem;color:var(--mid);line-height:1.7;}
   .proj-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px;}
   .proj-tag{background:var(--light);color:var(--accent);padding:4px 12px;border-radius:50px;font-size:.74rem;font-weight:600;}
+  .proj-link{display:block;text-decoration:none;color:inherit;}
+  .proj-org{font-size:.75rem;font-weight:700;color:var(--accent);margin-bottom:6px;}
+  .proj-more{margin-top:18px;font-size:.82rem;font-weight:700;color:var(--accent);}
+  .proj-link:hover .proj-more{text-decoration:underline;}
+  .exp-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+  .exp-links a{font-size:.8rem;font-weight:600;color:var(--accent);text-decoration:none;border:1px solid rgba(124,111,205,.3);padding:5px 12px;border-radius:50px;transition:all .2s;}
+  .exp-links a:hover{background:var(--light);border-color:var(--accent);}
 
   /* CONTACT */
   .contact{background:#fff;text-align:center;}
@@ -209,7 +216,7 @@
 <section class="hero">
   <div class="hero-inner">
     <div class="hero-content">
-      <div class="hero-tag">Available for full-time roles · May 2026</div>
+      <div class="hero-tag">Open to new opportunities · December 2026</div>
       <h1>Hi, I'm <em>Carina Sun.</em></h1>
       <h1>Data Scientist &amp;<br/>AI Engineer &amp;<br/>From Psychology.</h1>
       <p class="hero-sub">I specialize in agentic AI systems, LLM pipelines, and scalable analytics — blending behavioral science with applied machine learning to build human-centered AI.</p>
@@ -248,7 +255,7 @@
           <div class="edu-school">New York University</div>
           <div class="edu-deg">Master of Science in Data Science</div>
           <div class="edu-deg" style="margin-top:6px;font-size:.78rem;">Machine Learning · Deep Learning · NLP · Causal Inference · Big Data Systems</div>
-          <div class="edu-detail">Expected May 2026</div>
+          <div class="edu-detail">Graduated May 2026</div>
         </div>
         <div class="edu-item">
           <div class="edu-school">New York University</div>
@@ -330,9 +337,9 @@
         <div class="exp-stats">
           <div class="exp-stat"><span class="exp-stat-num">&lt;8 wks</span><span class="exp-stat-label">vs. ~$500K Estimate</span></div>
           <div class="exp-stat"><span class="exp-stat-num">3d → 10m</span><span class="exp-stat-label">RFx Review</span></div>
-          <div class="exp-stat"><span class="exp-stat-num">90%+</span><span class="exp-stat-label">Backtest Agreement</span></div>
           <div class="exp-stat"><span class="exp-stat-num">~20 min</span><span class="exp-stat-label">RFx First Draft</span></div>
         </div>
+        <div class="exp-links"><a href="projects/deal-engine.html">Deal Engine →</a><a href="projects/draftrfx.html">DraftRFx →</a><a href="projects/capacity-planning.html">Capacity Planning →</a><a href="projects/leadership-dashboards.html">Leadership Dashboards →</a></div>
       </div>
     </div>
     <div class="exp-item">
@@ -466,18 +473,38 @@
       <div class="proj-desc">Production ETL and XGBoost churn prediction system that scaled platform capacity 3× and drove significant gains in data velocity, precision, and engineering efficiency.</div>
       <div class="proj-tags"><span class="proj-tag">XGBoost</span><span class="proj-tag">AWS</span><span class="proj-tag">ETL</span><span class="proj-tag">Python</span></div>
     </div>
-    <div class="proj-card">
+    <a class="proj-card proj-link" href="projects/deal-engine.html">
       <div class="proj-num">04</div>
-      <div class="proj-title">Faster Catalog Matching for Bid Reviews (Amazon Business)</div>
-      <div class="proj-desc">Proposal managers had to wait on a separate tool to learn how much of a customer's product list we could supply. After interviewing managers and account executives, I built the catalog-matching step directly into the bid review workflow, shortening the wait. I kept catalog coverage and feasibility as separate checks, so a strong overall score couldn't hide a deal breaker. The final call stayed with the proposal manager.</div>
-      <div class="proj-tags"><span class="proj-tag">Stakeholder Research</span><span class="proj-tag">Workflow Design</span><span class="proj-tag">Catalog Matching</span><span class="proj-tag">Decision Support</span></div>
-    </div>
-    <div class="proj-card">
+      <div class="proj-org">Amazon Business · Case study</div>
+      <div class="proj-title">Deal Engine: Bid/No-Bid AI Agent</div>
+      <div class="proj-desc">A bid/no-bid agent in Salesforce, built in under 8 weeks against a ~$500K estimate. Five skills plus a blocker check, so one deal-breaker can't be averaged away. First recommendation in 10 minutes instead of 3 days.</div>
+      <div class="proj-tags"><span class="proj-tag">AI Agents</span><span class="proj-tag">Amazon Quick</span><span class="proj-tag">Salesforce</span><span class="proj-tag">Python</span></div>
+      <div class="proj-more">Overview · Demo · Analysis · SOP →</div>
+    </a>
+    <a class="proj-card proj-link" href="projects/draftrfx.html">
       <div class="proj-num">05</div>
-      <div class="proj-title">Proposal Team Capacity Planning (Amazon Business)</div>
-      <div class="proj-desc">Each manager used to report their own availability. I volunteered to build a Python prototype that estimates how much more work the team can take on each week and month, using effort, complexity, deadlines, staffing and historical throughput. Counting open proposals alone treats a complex submission due Friday like a routine one due next month. I presented the prototype to senior management, who encouraged me to continue, and it was in backtesting.</div>
-      <div class="proj-tags"><span class="proj-tag">Python</span><span class="proj-tag">Capacity Planning</span><span class="proj-tag">Forecasting</span><span class="proj-tag">Backtesting</span></div>
-    </div>
+      <div class="proj-org">Amazon Business · Case study</div>
+      <div class="proj-title">DraftRFx: RFx Response Agent</div>
+      <div class="proj-desc">Drafts answers to 100+ question RFx questionnaires by ranking 900+ past answers with BM25, then writes approved answers back into the customer's own file. First drafts in ~20 minutes instead of 3–7 days.</div>
+      <div class="proj-tags"><span class="proj-tag">BM25</span><span class="proj-tag">Retrieval</span><span class="proj-tag">Python</span><span class="proj-tag">Excel automation</span></div>
+      <div class="proj-more">Overview · Demo · Analysis · SOP →</div>
+    </a>
+    <a class="proj-card proj-link" href="projects/capacity-planning.html">
+      <div class="proj-num">06</div>
+      <div class="proj-org">Amazon Business · Case study</div>
+      <div class="proj-title">Proposal Team Capacity Planning</div>
+      <div class="proj-desc">A Python prototype that estimates how much more work the team can take on each week and month, from effort, complexity, deadlines, staffing and throughput. Presented to senior management; in backtesting.</div>
+      <div class="proj-tags"><span class="proj-tag">Python</span><span class="proj-tag">Forecasting</span><span class="proj-tag">Scenario analysis</span><span class="proj-tag">Backtesting</span></div>
+      <div class="proj-more">Overview · Demo · Analysis · SOP →</div>
+    </a>
+    <a class="proj-card proj-link" href="projects/leadership-dashboards.html">
+      <div class="proj-num">07</div>
+      <div class="proj-org">Amazon Business · Case study</div>
+      <div class="proj-title">Leadership Dashboards</div>
+      <div class="proj-desc">Amazon Quick dashboards for L8–L10 leaders on RFx win/loss, capability gaps, Participating Addendum cycle time and team capacity, presented to L8 leadership multiple times.</div>
+      <div class="proj-tags"><span class="proj-tag">Amazon Quick</span><span class="proj-tag">SQL</span><span class="proj-tag">Metric design</span><span class="proj-tag">Executive reporting</span></div>
+      <div class="proj-more">Overview · Demo · Analysis · SOP →</div>
+    </a>
   </div>
 </section>
 
@@ -485,7 +512,7 @@
 <section class="contact" id="contact">
   <div class="section-label" style="color:var(--accent);">Get In Touch</div>
   <h2 class="section-title" style="max-width:600px;margin:0 auto 16px;">Let's Build Something <em>Together</em></h2>
-  <p class="contact-sub">Open to full-time roles starting May 2026 — Data Science, AI Engineering, and ML.</p>
+  <p class="contact-sub">Open to full-time roles as of December 2026 — Data Science, AI Engineering, and ML.</p>
   <form class="contact-form" action="https://formspree.io/f/xjgedjbw" method="POST">
     <div class="form-row">
       <div class="form-group"><label>Name</label><input type="text" name="name" placeholder="Your name"/></div>
