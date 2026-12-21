@@ -208,6 +208,19 @@
   .play-box input[type=range]{width:100%;accent-color:var(--accent2);height:30px;}
   .play-chk{justify-content:flex-start!important;gap:12px;align-items:center;min-height:44px;margin-top:14px!important;cursor:pointer;}
   .play-chk input{width:20px;height:20px;accent-color:#ef6b6b;flex:none;}
+  .play-scale{margin-top:18px}
+  .ps-bar{position:relative;display:flex;gap:2px;height:12px}
+  .ps-bar span{display:block;height:100%}
+  .ps-bar span:nth-child(1){background:rgba(255,255,255,.18);border-radius:3px 0 0 3px}
+  .ps-bar span:nth-child(2){background:rgba(255,255,255,.38)}
+  .ps-bar span:nth-child(3){background:rgba(255,255,255,.7);border-radius:0 3px 3px 0}
+  .ps-bar i{position:absolute;top:-4px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:#C084FC;border:3px solid #1A1A2E;transition:left .25s}
+  .ps-ticks{position:relative;height:18px;font-size:.72rem;color:rgba(255,255,255,.55);margin-top:4px}
+  .ps-ticks span{position:absolute;transform:translateX(-50%)}
+  .ps-ticks span:first-child{transform:none}
+  .ps-ticks span:last-child{transform:translateX(-100%)}
+  .play-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.76rem;color:rgba(255,255,255,.7);margin-top:6px}
+  .play-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
   .play-out{margin-top:18px;border-radius:16px;padding:18px 20px;transition:background .3s;}
   .play-out b{display:block;font-family:'DM Serif Display',serif;font-weight:400;font-size:1.7rem;}
   .play-out span{font-size:.88rem;opacity:.9;}
@@ -472,6 +485,8 @@
       <label for="pl-cov">Catalog coverage <b id="pl-cov-v"></b></label><input type="range" id="pl-cov" min="0" max="100" value="90"/>
       <label for="pl-comp">Compliance <b id="pl-comp-v"></b></label><input type="range" id="pl-comp" min="0" max="100" value="85"/>
       <label class="play-chk"><input type="checkbox" id="pl-block"/> Customer requires an in-state warehouse we don't have</label>
+      <div class="play-scale" aria-hidden="true"><div class="ps-bar"><span style="width:60%"></span><span style="width:15%"></span><span style="width:25%"></span><i id="pl-mark"></i></div><div class="ps-ticks"><span>0</span><span style="left:60%">60</span><span style="left:75%">75</span><span style="left:100%">100</span></div></div>
+      <div class="play-legend"><span><i style="background:rgba(255,255,255,.18)"></i>No-bid 0–59</span><span><i style="background:rgba(255,255,255,.38)"></i>Review 60–74</span><span><i style="background:rgba(255,255,255,.7)"></i>Bid 75+</span><span><i style="background:#C084FC;border-radius:50%"></i>Weighted score</span></div>
       <div class="play-out" id="pl-out" aria-live="polite"></div>
     </div>
   </div>
@@ -670,7 +685,7 @@ const $=id=>document.getElementById(id);
 function play(){
   const p=+$('pl-price').value,c=+$('pl-cov').value,k=+$('pl-comp').value,blk=$('pl-block').checked;
   $('pl-price-v').textContent=p;$('pl-cov-v').textContent=c;$('pl-comp-v').textContent=k;
-  const sc=Math.round(p*.4+c*.35+k*.25),o=$('pl-out');
+  const sc=Math.round(p*.4+c*.35+k*.25),o=$('pl-out');$('pl-mark').style.left=sc+'%';
   if(blk){o.className='play-out no';o.innerHTML='<b>No-bid</b><span>Score '+sc+', but the blocker overrides it. One deal-breaker can\'t be averaged away.</span>'}
   else if(sc>=75){o.className='play-out go';o.innerHTML='<b>Bid</b><span>Score '+sc+' with no blockers. On to human review.</span>'}
   else if(sc>=60){o.className='play-out maybe';o.innerHTML='<b>Review</b><span>Score '+sc+'. Look at the weakest area before deciding.</span>'}

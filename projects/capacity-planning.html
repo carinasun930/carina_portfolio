@@ -9,13 +9,17 @@
 <link rel="stylesheet" href="case.css"/>
 <script src="../js/theme.js"></script>
 <style>
-.wk{display:grid;grid-template-columns:70px minmax(0,1fr) 90px;gap:10px;align-items:center;margin:8px 0;font-size:.88rem}
-.wk .track{position:relative;height:26px;background:var(--light);border-radius:8px;overflow:hidden}
-.wk .load{position:absolute;inset:0 auto 0 0;background:var(--grad);border-radius:8px;transition:width .3s}
-.wk .load.over{background:var(--bad)}
-.wk .cap{position:absolute;top:-2px;bottom:-2px;width:3px;background:var(--night)}
-.wk b{text-align:right}
-.big{font-family:'DM Serif Display',serif;font-size:2.4rem;line-height:1.1;color:var(--accent)}
+.cchart{position:relative;height:230px;margin:10px 0 0 34px;border-bottom:1px solid var(--base)}
+.cchart .gl{position:absolute;left:0;right:0;border-top:1px solid var(--grid)}
+.cchart .gl span{position:absolute;left:-34px;top:-8px;width:28px;text-align:right;font-size:.74rem;color:var(--ink2)}
+.cchart .cols{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:end}
+.cchart .col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.cchart .col b{font-size:.76rem;margin-bottom:4px;font-variant-numeric:tabular-nums}
+.cchart .col i{display:block;width:28px;border-radius:4px 4px 0 0;transition:height .3s}
+.cchart .cap{position:absolute;left:0;right:0;border-top:2px dashed var(--ink2);pointer-events:none}
+.cchart .cap em{position:absolute;right:0;top:-20px;font-size:.74rem;font-style:normal;color:var(--ink2);background:var(--panel);padding:0 4px}
+.cx{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-left:34px;text-align:center;font-size:.78rem;color:var(--ink2);margin-top:6px}
+.cx b{display:block;color:var(--ink);font-size:.74rem;font-weight:600}
 </style>
 </head>
 <body>
@@ -63,33 +67,41 @@
   <section class="blk" id="demo">
     <div class="lbl">Interactive demo</div>
     <h2>Run a scenario</h2>
-    <p>Each bar is one week's workload against the team's hours (the dark line). Change the team or the demand and watch which weeks turn red.</p>
+    <p>Pick a scenario or set your own assumptions. The forecast shows committed hours each week against the team's capacity, and how much new work still fits.</p>
     <p class="note">Sample team and proposals made up for this demo. The effort hours per complexity level are illustrative, not the prototype's values.</p>
-    <div class="demo">
-      <div class="demo-grid">
-        <div>
-          <h3 style="margin-top:0">Team and demand</h3>
-          <div class="row"><label for="ppl">Proposal managers</label><b id="pplv"></b></div>
-          <input type="range" id="ppl" min="2" max="8" value="4"/>
-          <div class="row"><label for="hrs">Proposal hours per person per week</label><b id="hrsv"></b></div>
-          <input type="range" id="hrs" min="15" max="35" value="30"/>
-          <div class="row"><label for="dem">Demand change</label><b id="demv"></b></div>
-          <input type="range" id="dem" min="-30" max="50" step="10" value="0"/>
-          <div class="row"><label for="auto">Hours saved by automation</label><b id="autov"></b></div>
-          <input type="range" id="auto" min="0" max="40" step="5" value="0"/>
-          <label class="chk"><input type="checkbox" id="cx"/> Complex RFx share rises</label>
-          <div class="row" style="flex-wrap:wrap"><button type="button" class="ghost" data-p="base">Baseline</button><button type="button" class="ghost" data-p="grow">Demand +20%</button><button type="button" class="ghost" data-p="short">One fewer person</button><button type="button" class="ghost" data-p="ai">With automation</button></div>
-        </div>
-        <div>
-          <h3 style="margin-top:0">Next 6 weeks</h3>
-          <div id="weeks"></div>
-          <div class="two" style="margin-top:16px">
-            <div><div class="big" id="nw"></div><span class="small">more standard RFx the team can take this week</span></div>
-            <div><div class="big" id="nm"></div><span class="small">more over the next 4 weeks</span></div>
-          </div>
-          <p class="small" id="warn" style="margin-top:10px"></p>
-        </div>
+    <div class="rpt" id="cp">
+      <div class="rpt-h">
+        <div><h3>Team capacity forecast · next 6 weeks</h3><p>Sample team · 15 open proposals</p></div>
+        <div class="seg" role="group" aria-label="Scenario"><button type="button" data-p="base" aria-pressed="true">Baseline</button><button type="button" data-p="grow" aria-pressed="false">Demand +20%</button><button type="button" data-p="short" aria-pressed="false">One fewer person</button><button type="button" data-p="ai" aria-pressed="false">With automation</button></div>
       </div>
+      <div class="rpt-b">
+        <div class="kpis" id="cp-kpis"></div>
+        <div class="grid2" style="grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)">
+          <div class="pnl">
+            <h4>Assumptions</h4>
+            <p class="sub">Change any input; the scenario buttons reset them</p>
+            <div class="row"><label for="ppl">Proposal managers</label><b id="pplv"></b></div>
+            <input type="range" id="ppl" min="2" max="8" value="4"/>
+            <div class="row"><label for="hrs">Proposal hours per person per week</label><b id="hrsv"></b></div>
+            <input type="range" id="hrs" min="15" max="35" value="30"/>
+            <div class="row"><label for="dem">Demand change</label><b id="demv"></b></div>
+            <input type="range" id="dem" min="-30" max="50" step="10" value="0"/>
+            <div class="row"><label for="auto">Hours saved by automation</label><b id="autov"></b></div>
+            <input type="range" id="auto" min="0" max="40" step="5" value="0"/>
+            <label class="chk"><input type="checkbox" id="cx"/> Standard RFx become complex</label>
+            <h4 style="margin-top:14px">Effort per RFx</h4>
+            <div class="scroll"><table><thead><tr><th>Complexity</th><th>Hours</th><th>Open now</th></tr></thead><tbody id="eff"></tbody></table></div>
+          </div>
+          <div class="pnl">
+            <h4 id="cp-title"></h4>
+            <p class="sub">Committed hours per week; each proposal's effort is spread over the weeks before its deadline</p>
+            <div class="legend"><span><i style="background:var(--pri)"></i>Committed hours</span><span><i style="background:var(--swarn)"></i>Over capacity</span><span><i class="ln"></i>Team capacity</span></div>
+            <div id="chart"></div>
+          </div>
+        </div>
+        <p class="foot">Spare capacity is counted in standard RFx at the current effort per standard RFx. Hover a bar for details.</p>
+      </div>
+      <div class="tip" id="cp-tip" role="tooltip"></div>
     </div>
   </section>
 
@@ -163,23 +175,26 @@
 {
 const EFF={routine:8,standard:16,complex:32};
 const OPEN=[['standard',1],['routine',1],['complex',2],['standard',2],['complex',3],['standard',3],['routine',3],['complex',4],['standard',4],['standard',4],['complex',5],['standard',5],['complex',6],['standard',6],['routine',6]];
-const $=id=>document.getElementById(id);
 const P={base:[4,30,0,0,false],grow:[4,30,20,0,false],short:[3,30,0,0,false],ai:[4,30,0,20,false]};
+const $=id=>document.getElementById(id),root=$('cp'),tip=$('cp-tip');
+const show=(e,h)=>{tip.innerHTML=h;tip.style.opacity=1;const r=tip.getBoundingClientRect();let x=e.clientX+14,y=e.clientY+14;if(x+r.width>innerWidth-8)x=e.clientX-r.width-14;if(y+r.height>innerHeight-8)y=e.clientY-r.height-14;tip.style.left=x+'px';tip.style.top=y+'px'};
+root.addEventListener('pointermove',e=>{const t=e.target.closest('[data-tip]');t?show(e,t.dataset.tip):tip.style.opacity=0});
+root.addEventListener('pointerleave',()=>tip.style.opacity=0);
 function calc(){
   const ppl=+$('ppl').value,hrs=+$('hrs').value,dem=+$('dem').value,au=+$('auto').value,cx=$('cx').checked;
   $('pplv').textContent=ppl;$('hrsv').textContent=hrs+' h';$('demv').textContent=(dem>0?'+':'')+dem+'%';$('autov').textContent=au+'%';
-  const cap=ppl*hrs,load=Array(6).fill(0);
-  OPEN.forEach(([c,due])=>{let k=c;if(cx&&c==='standard')k='complex';const h=EFF[k]*(1+dem/100)*(1-au/100);for(let w=0;w<due;w++)load[w]+=h/due});
-  const mx=Math.max(cap,...load)*1.1;
-  $('weeks').innerHTML=load.map((l,i)=>`<div class="wk"><span>Week ${i+1}</span><div class="track"><div class="load ${l>cap?'over':''}" style="width:${l/mx*100}%"></div><div class="cap" style="left:${cap/mx*100}%"></div></div><b>${Math.round(l)} / ${cap} h</b></div>`).join('');
-  const std=EFF.standard*(1+dem/100)*(1-au/100);
-  $('nw').textContent=Math.max(0,Math.floor((cap-load[0])/std));
-  $('nm').textContent=Math.max(0,Math.floor(load.slice(0,4).reduce((a,l)=>a+Math.max(0,cap-l),0)/std));
-  const red=load.map((l,i)=>l>cap?i+1:0).filter(Boolean);
-  $('warn').textContent=red.length?`Over capacity in week ${red.join(', ')}. Rebalance, move a deadline, or decline new work for those weeks.`:'Every week fits within the team’s hours.';
+  const f=(1+dem/100)*(1-au/100),cap=ppl*hrs,load=Array(6).fill(0),cnt={routine:0,standard:0,complex:0};
+  OPEN.forEach(([c,due])=>{const k=cx&&c==='standard'?'complex':c;cnt[k]++;const h=EFF[k]*f;for(let w=0;w<due;w++)load[w]+=h/due});
+  $('eff').innerHTML=Object.keys(EFF).map(k=>`<tr><td>${k[0].toUpperCase()+k.slice(1)}</td><td>${Math.round(EFF[k]*f)}</td><td>${cnt[k]}</td></tr>`).join('');
+  const std=EFF.standard*f,red=load.map((l,i)=>l>cap?i+1:0).filter(Boolean);
+  const nw=Math.max(0,Math.floor((cap-load[0])/std)),nm=Math.max(0,Math.floor(load.slice(0,4).reduce((a,l)=>a+Math.max(0,cap-l),0)/std)),peak=Math.round(Math.max(...load));
+  $('cp-kpis').innerHTML=[['Team capacity',cap+' h','per week'],['Peak load',peak+' h',`week ${load.indexOf(Math.max(...load))+1}`],['Room this week',nw,'more standard RFx'],['Room next 4 weeks',nm,'more standard RFx'],['Weeks over capacity',red.length,red.length?'week '+red.join(', '):'none']].map(k=>`<div class="kpi"><div class="lab">${k[0]}</div><div class="val">${k[1]}</div><div class="ctx">${k[2]}</div></div>`).join('');
+  $('cp-title').textContent=red.length?`Over capacity in week ${red.join(' and ')}`:`Every week fits; ${nw} more standard RFx fit this week`;
+  const top=Math.ceil(Math.max(cap,...load)*1.15/40)*40,y=v=>v/top*100,ticks=[0,1,2,3,4].map(i=>Math.round(top/4*i));
+  $('chart').innerHTML=`<div class="cchart">${ticks.map(t=>`<div class="gl" style="bottom:${y(t)}%"><span>${t}</span></div>`).join('')}<div class="cols">${load.map((l,i)=>{const o=l>cap;return `<div class="col"><b>${Math.round(l)}${o?' ⚠':''}</b><i style="height:${y(l)}%;background:${o?'var(--swarn)':'var(--pri)'}" data-tip="<b>Week ${i+1}</b>${Math.round(l)} h committed of ${cap} h${o?` · over by ${Math.round(l-cap)} h`:` · ${Math.round(cap-l)} h spare`}"></i></div>`}).join('')}</div><div class="cap" style="bottom:${y(cap)}%"><em>Capacity ${cap} h</em></div></div><div class="cx">${load.map((l,i)=>`<span>Week ${i+1}<b>${l>cap?'Over':Math.round(cap-l)+' h spare'}</b></span>`).join('')}</div>`;
 }
-['ppl','hrs','dem','auto','cx'].forEach(id=>$(id).addEventListener('input',calc));
-document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{const v=P[b.dataset.p];$('ppl').value=v[0];$('hrs').value=v[1];$('dem').value=v[2];$('auto').value=v[3];$('cx').checked=v[4];calc()}));
+['ppl','hrs','dem','auto','cx'].forEach(id=>$(id).addEventListener('input',()=>{document.querySelectorAll('#cp [data-p]').forEach(x=>x.setAttribute('aria-pressed','false'));calc()}));
+document.querySelectorAll('#cp [data-p]').forEach(b=>b.addEventListener('click',()=>{const v=P[b.dataset.p];$('ppl').value=v[0];$('hrs').value=v[1];$('dem').value=v[2];$('auto').value=v[3];$('cx').checked=v[4];document.querySelectorAll('#cp [data-p]').forEach(x=>x.setAttribute('aria-pressed',x===b));calc()}));
 calc();
 }
 </script>
