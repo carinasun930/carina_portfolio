@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Deal Engine: bid/no-bid AI agent | Carina Sun</title>
+<meta name="description" content="Case study: Deal Engine, a bid/no-bid AI agent Carina Sun built at Amazon Business. Overview, architecture, interactive demo with sample data, analysis approach and SOP."/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="case.css"/>
+<script src="../js/theme.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="top-in"><a class="logo" href="../index.html">Carina<span>.</span></a><div class="top-r"><a class="back" href="../index.html#projects">← All projects</a><button type="button" class="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false"><svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></button></div></div>
+  <nav class="toc" aria-label="Sections">
+    <a href="#overview">Overview</a><a href="#how">How it works</a><a href="#demo">Demo</a><a href="#analysis">Analysis</a><a href="#sop">SOP</a><a href="#results">Results</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="kicker">Amazon Business · Bid Capture Technology Lead · 2026</span>
+    <h1>Deal Engine: a bid/no-bid agent that puts the <em>deal-breaker</em> first</h1>
+    <p class="lede">Proposal and contract managers had to decide whether each customer RFx was worth pursuing. I built an AI agent inside Salesforce that reads the bid, checks it against what we can supply, and gives a first recommendation in minutes. A person still makes the final call.</p>
+    <div class="facts">
+      <div class="fact"><b>&lt;8 weeks</b><span>to build and deploy, against a ~$500K build estimate</span></div>
+      <div class="fact"><b>3 days → 10 min</b><span>to a first bid recommendation, before human review</span></div>
+      <div class="fact"><b>5 skills</b><span>plus a knowledge-base blocker check</span></div>
+      <div class="fact"><b>6 teammates</b><span>in the pilot</span></div>
+    </div>
+    <div class="meta"><span class="tag">Amazon Quick</span><span class="tag">Salesforce</span><span class="tag">Python</span><span class="tag">Agent design</span><span class="tag">Requirements discovery</span></div>
+  </div>
+
+  <section class="blk" id="overview">
+    <div class="lbl">Overview</div>
+    <h2>The question behind every RFx</h2>
+    <p>When a customer sends a request for proposal, the team has to answer three things before investing days of work: can we supply what they want, can we price it competitively, and is there any condition we simply cannot meet?</p>
+    <p>Reviews took about three days. I interviewed each manager involved and sat in on meetings with account executives to see where the time went. Two findings shaped the design:</p>
+    <ul>
+      <li><b>Waiting on catalog matching.</b> To learn how much of a customer's product list we could supply, reviewers waited on a separate tool that did far more than this step needed. I built the matching step directly into the workflow.</li>
+      <li><b>High coverage can still mean no.</b> We could supply almost everything on a list and still have to decline because of one mandatory condition. A single blended score would hide that.</li>
+    </ul>
+  </section>
+
+  <section class="blk" id="how">
+    <div class="lbl">How it works</div>
+    <h2>Skills, then a blocker check, then a score</h2>
+    <div class="flow">
+      <div class="step"><b>Ingest</b><p>Read the RFx documents attached to the Salesforce opportunity.</p></div>
+      <div class="step"><b>Extract</b><p>Pull out requested items, terms and mandatory requirements.</p></div>
+      <div class="step"><b>Run skills</b><p>Pricing, coverage, compliance, category and market basket each score one dimension.</p></div>
+      <div class="step"><b>Check blockers</b><p>Compare requirements with the knowledge base of things we can't do.</p></div>
+      <div class="step"><b>Recommend</b><p>Weighted score plus a bid, review or no-bid suggestion with reasons.</p></div>
+      <div class="step"><b>Human review</b><p>The proposal manager confirms or overrides and records why.</p></div>
+    </div>
+    <h3>Design choices</h3>
+    <ul>
+      <li><b>One skill per question.</b> Splitting the agent into skills made each part testable on its own and let reviewers see which dimension drove the result.</li>
+      <li><b>Blockers override the score.</b> A non-negotiable condition we can't meet sets the recommendation to no-bid, however well the rest scores. One deal-breaker can't be averaged away.</li>
+      <li><b>A quick summary and a detailed view.</b> A short summary for leaders, with the detailed analysis available to the managers doing the review.</li>
+      <li><b>Built where people already work.</b> Running inside Salesforce meant no new tool to learn.</li>
+    </ul>
+  </section>
+
+  <section class="blk" id="demo">
+    <div class="lbl">Interactive demo</div>
+    <h2>Try a bid decision</h2>
+    <p>Pick a sample RFx, adjust how much each skill counts, and switch blockers on or off. Watch what happens to the recommendation when a single blocker is on.</p>
+    <p class="note">Sample data made up for this demo. The weights, thresholds and RFx are illustrative, not production values or real customers.</p>
+    <div class="demo">
+      <label for="rfx">Sample RFx</label>
+      <select id="rfx"></select>
+      <div class="demo-grid" style="margin-top:20px">
+        <div>
+          <h3 style="margin-top:0">Skill scores and weights</h3>
+          <div id="skills"></div>
+          <h3>Blockers from the knowledge base</h3>
+          <div id="blockers"></div>
+        </div>
+        <div>
+          <h3 style="margin-top:0">Recommendation</h3>
+          <div class="row"><span>Weighted score</span><b id="score">0</b></div>
+          <div class="bar"><i id="scorebar" style="width:0"></i></div>
+          <div id="verdict" class="verdict"></div>
+          <h3>Catalog match for this RFx</h3>
+          <div class="scroll"><table><thead><tr><th>Requested item</th><th>Best catalog match</th><th>Status</th></tr></thead><tbody id="match"></tbody></table></div>
+          <p class="small" id="cov"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="analysis">
+    <div class="lbl">Analysis</div>
+    <h2>How I evaluated it</h2>
+    <div class="two">
+      <div class="card">
+        <h3>Backtest on past bids</h3>
+        <p>I ran the agent on historical RFx and compared its recommendation with what actually happened. Each run used only the information available when the bid arrived.</p>
+        <p>I compared it with a majority-class baseline: a rule that always predicts the most common outcome. Because most past bids share one outcome, that rule already looks accurate, so the agent has to beat it to be useful.</p>
+      </div>
+      <div class="card">
+        <h3>Pilot with the team</h3>
+        <p>Six teammates piloted it. User feedback had already shaped the design: the embedded catalog matching came directly from a manager pointing out how long reviewers waited on a separate tool.</p>
+        <p>The 3 days → 10 minutes figure is the time to a first recommendation. Human review still follows.</p>
+      </div>
+    </div>
+    <h3>What I'd check next</h3>
+    <ul>
+      <li>Run the same item lists through the embedded matcher and the original tool, and have reviewers resolve every disagreement, separating false matches from missed ones.</li>
+      <li>Report precision on no-bid recommendations separately, because a wrong no-bid loses revenue silently.</li>
+      <li>Track how often managers override the agent, and why, as an ongoing quality signal.</li>
+    </ul>
+  </section>
+
+  <section class="blk sop" id="sop">
+    <div class="lbl">SOP</div>
+    <h2>Standard operating procedure: first bid review</h2>
+    <p class="note">A general guide written from my own description of the workflow, not Amazon's internal SOP.</p>
+    <div class="two">
+      <div>
+        <h3>Procedure</h3>
+        <ol>
+          <li><b>Log the RFx.</b> Create or update the Salesforce opportunity and attach every bid document, including addenda.</li>
+          <li><b>Run Deal Engine.</b> Start the analysis from the opportunity and wait for the quick summary.</li>
+          <li><b>Read blockers first.</b> For each flagged blocker, confirm with the contract manager whether it's truly non-negotiable. If it is, record a no-bid with the reason and stop.</li>
+          <li><b>Check coverage.</b> Review every unmatched or partial item. Decide whether sourcing or a substitute is realistic.</li>
+          <li><b>Check pricing and market basket.</b> Compare our likely price position with the customer's basket.</li>
+          <li><b>Decide and record.</b> Choose bid or no-bid and write the reason in Salesforce, especially when you override the agent.</li>
+          <li><b>Send feedback.</b> Flag wrong matches or blockers so the knowledge base gets corrected.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Roles</h3>
+        <div class="scroll"><table><thead><tr><th>Role</th><th>Responsibility</th></tr></thead><tbody>
+          <tr><td>Proposal manager</td><td>Runs the review and makes the bid decision</td></tr>
+          <tr><td>Contract manager</td><td>Confirms whether a blocker is negotiable</td></tr>
+          <tr><td>Account executive</td><td>Adds customer context the documents miss</td></tr>
+          <tr><td>Tool owner</td><td>Maintains skills, weights and the knowledge base</td></tr>
+        </tbody></table></div>
+        <h3>Quality checks</h3>
+        <ul>
+          <li>Every no-bid has a written reason.</li>
+          <li>Unmatched items are reviewed, never ignored.</li>
+          <li>Overrides are logged for the monthly review.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="results">
+    <div class="lbl">Results and reflection</div>
+    <h2>What changed</h2>
+    <ul>
+      <li>Built and deployed in under 8 weeks, against a ~$500K build estimate.</li>
+      <li>A first recommendation in about 10 minutes instead of about 3 days.</li>
+      <li>Piloted with 6 teammates.</li>
+    </ul>
+    <p>The lesson I keep: start from the decision people actually make. Talking to managers before writing code is what surfaced both the matching delay and the blocker problem.</p>
+    <p><b>Next:</b> a re-engage mechanism, now in progress, that alerts the team and sales leads when a capability gap that blocked a deal is resolved, so stalled deals can be picked back up.</p>
+    <h3>More Amazon Business work</h3>
+    <div class="next">
+      <a href="draftrfx.html"><small>Case study</small><br/>DraftRFx: drafting 100+ question RFx answers in ~20 minutes</a>
+      <a href="capacity-planning.html"><small>Case study</small><br/>Capacity planning: how much more work can the team take on?</a>
+      <a href="leadership-dashboards.html"><small>Case study</small><br/>Leadership dashboards for win/loss and capability gaps</a>
+    </div>
+  </section>
+</main>
+<footer>© 2026 Carina Sun</footer>
+
+<script>
+{
+const SK=['Pricing','Coverage','Compliance','Category','Market basket'];
+const RFX=[
+ {name:'City school district: classroom and office supplies',s:[78,92,85,88,74],b:[['Requires delivery within 24 hours to every school',false],['Requires a local in-state warehouse',false],['Requires a specific minority-owned business certification',false]],
+  items:[['Copy paper, 8.5×11, case','Copy paper, 8.5×11, 10 reams','ok'],['Dry-erase markers, 12 pack','Dry-erase markers, assorted, 12 ct','ok'],['Student chairs, stackable','Stack chair, polypropylene','ok'],['Laminating pouches, 3 mil','Laminating pouches, 3 mil, 200 ct','ok'],['Custom-printed planners','No standard match','bad']]},
+ {name:'State university: lab consumables',s:[66,71,58,80,62],b:[['Requires cold-chain shipping for all reagents',true],['Requires on-site inventory management staff',false],['Requires a specific minority-owned business certification',false]],
+  items:[['Nitrile gloves, medium','Nitrile exam gloves, M, 100 ct','ok'],['Pipette tips, 200 µL','Pipette tips, 200 µL, racked','ok'],['Reagent-grade ethanol','Partial: lab ethanol, not reagent grade','warn'],['Petri dishes, 100 mm','Petri dish, 100 × 15 mm','ok'],['Frozen enzyme kits','No standard match','bad']]},
+ {name:'County facilities: janitorial supplies',s:[88,84,90,76,86],b:[['Requires delivery within 24 hours to every site',false],['Requires invoicing through the county’s own portal only',false],['Requires an in-state warehouse',true]],
+  items:[['Paper towels, multifold','Multifold towels, 16 packs','ok'],['Trash liners, 33 gal','Can liners, 33 gal, 250 ct','ok'],['Floor cleaner, neutral','Neutral floor cleaner, 1 gal','ok'],['Hand soap refills','Partial: foam soap, different dispenser','warn'],['Mop heads','Wet mop head, cotton blend','ok']]}
+];
+const W=[25,25,20,15,15];
+const $=id=>document.getElementById(id);
+const sel=$('rfx');
+sel.innerHTML=RFX.map((r,i)=>`<option value="${i}">${r.name}</option>`).join('');
+let cur=0,blk=[];
+function draw(){
+  const r=RFX[cur];
+  $('skills').innerHTML=SK.map((k,i)=>`<div style="margin-bottom:12px"><div class="row" style="margin:0"><span>${k}: <b>${r.s[i]}</b>/100</span><span class="small">weight <b id="wv${i}">${W[i]}</b></span></div><div class="bar" style="margin:4px 0"><i style="width:${r.s[i]}%"></i></div><input type="range" min="0" max="50" value="${W[i]}" id="w${i}" aria-label="${k} weight"/></div>`).join('');
+  $('blockers').innerHTML=blk.map((b,i)=>`<label class="chk"><input type="checkbox" id="b${i}" ${b[1]?'checked':''}/> ${b[0]}</label>`).join('');
+  SK.forEach((k,i)=>$('w'+i).addEventListener('input',e=>{W[i]=+e.target.value;$('wv'+i).textContent=W[i];calc()}));
+  blk.forEach((b,i)=>$('b'+i).addEventListener('change',e=>{b[1]=e.target.checked;calc()}));
+  const st={ok:['Matched','ok'],warn:['Partial','warn'],bad:['Unmatched','bad']};
+  $('match').innerHTML=r.items.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td><span class="pill ${st[x[2]][1]}">${st[x[2]][0]}</span></td></tr>`).join('');
+  const m=r.items.filter(x=>x[2]==='ok').length;
+  $('cov').textContent=`${m} of ${r.items.length} items fully matched. Unmatched and partial items go to the reviewer instead of disappearing into one percentage.`;
+  calc();
+}
+function calc(){
+  const r=RFX[cur],tw=W.reduce((a,b)=>a+b,0)||1;
+  const sc=Math.round(r.s.reduce((a,v,i)=>a+v*W[i],0)/tw);
+  $('score').textContent=sc;$('scorebar').style.width=sc+'%';
+  const on=blk.filter(b=>b[1]);
+  const v=$('verdict');
+  if(on.length){v.className='verdict no';v.innerHTML=`<b>No-bid</b>Blocked: ${on.map(b=>b[0].toLowerCase()).join('; ')}. The score of ${sc} doesn't matter while this stands. Confirm with the contract manager whether it's negotiable.`}
+  else if(sc>=75){v.className='verdict go';v.innerHTML=`<b>Bid</b>No blockers and a strong score. Proceed to human review.`}
+  else if(sc>=60){v.className='verdict maybe';v.innerHTML=`<b>Review</b>No blockers, but the score is middling. Look at the weakest skills before deciding.`}
+  else{v.className='verdict no';v.innerHTML=`<b>Lean no-bid</b>No blockers, but the score is low. Worth a quick check of pricing and coverage.`}
+}
+sel.addEventListener('change',()=>{cur=+sel.value;blk=RFX[cur].b.map(b=>[b[0],b[1]]);draw()});
+blk=RFX[0].b.map(b=>[b[0],b[1]]);draw();
+}
+</script>
+</body>
+</html>

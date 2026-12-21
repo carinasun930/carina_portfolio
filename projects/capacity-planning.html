@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Proposal team capacity planning | Carina Sun</title>
+<meta name="description" content="Case study: a Python capacity-planning prototype Carina Sun built at Amazon Business to estimate how much more proposal work a team can take on. Overview, model, interactive scenario demo with sample data, backtest design and SOP."/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="case.css"/>
+<script src="../js/theme.js"></script>
+<style>
+.wk{display:grid;grid-template-columns:70px minmax(0,1fr) 90px;gap:10px;align-items:center;margin:8px 0;font-size:.88rem}
+.wk .track{position:relative;height:26px;background:var(--light);border-radius:8px;overflow:hidden}
+.wk .load{position:absolute;inset:0 auto 0 0;background:var(--grad);border-radius:8px;transition:width .3s}
+.wk .load.over{background:var(--bad)}
+.wk .cap{position:absolute;top:-2px;bottom:-2px;width:3px;background:var(--night)}
+.wk b{text-align:right}
+.big{font-family:'DM Serif Display',serif;font-size:2.4rem;line-height:1.1;color:var(--accent)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in"><a class="logo" href="../index.html">Carina<span>.</span></a><div class="top-r"><a class="back" href="../index.html#projects">← All projects</a><button type="button" class="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false"><svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></button></div></div>
+  <nav class="toc" aria-label="Sections">
+    <a href="#overview">Overview</a><a href="#how">How it works</a><a href="#demo">Demo</a><a href="#analysis">Analysis</a><a href="#sop">SOP</a><a href="#results">Status</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="kicker">Amazon Business · Bid Capture Technology Lead · 2026</span>
+    <h1>How much more work can the proposal team <em>take on?</em></h1>
+    <p class="lede">Each proposal manager used to report their own availability, so nobody had a clear view across the team. I volunteered to build a Python prototype that estimates spare capacity each week and month from effort, complexity, deadlines, staffing and past throughput.</p>
+    <div class="facts">
+      <div class="fact"><b>Weekly + monthly</b><span>views of spare capacity</span></div>
+      <div class="fact"><b>5 inputs</b><span>staffing, effort, complexity, deadlines, throughput</span></div>
+      <div class="fact"><b>Prototype</b><span>presented to senior management, who encouraged me to continue</span></div>
+      <div class="fact"><b>Backtesting</b><span>where the work stood</span></div>
+    </div>
+    <div class="meta"><span class="tag">Python</span><span class="tag">Capacity planning</span><span class="tag">Forecasting</span><span class="tag">Scenario analysis</span><span class="tag">Backtesting</span></div>
+  </div>
+
+  <section class="blk" id="overview">
+    <div class="lbl">Overview</div>
+    <h2>Counting proposals hides the real crunch</h2>
+    <p>Take two managers who each have three open proposals. One has three complex submissions due this week. The other has three routine ones due next month. By count they look the same, but giving them equal new work could put a deadline at risk.</p>
+    <p>The question I wanted the model to answer: how much more work can we accept while still meeting the commitments we already have?</p>
+    <p class="note">The two-manager example illustrates the problem. It isn't a real case.</p>
+  </section>
+
+  <section class="blk" id="how">
+    <div class="lbl">How it works</div>
+    <h2>Supply, workload, decision</h2>
+    <div class="flow">
+      <div class="step"><b>Supply</b><p>Staff and available hours in the period, minus time off.</p></div>
+      <div class="step"><b>Workload</b><p>Effort per request by complexity, spread over the weeks before each deadline.</p></div>
+      <div class="step"><b>Reference</b><p>Historical throughput shows what the team has really handled.</p></div>
+      <div class="step"><b>Decision</b><p>Spare hours become "how many more requests can we take", ranked by agreed priorities.</p></div>
+    </div>
+    <p>I discussed the priority criteria with stakeholders first, so that when requests compete for the same hours, the model frames the trade-off instead of hiding it.</p>
+  </section>
+
+  <section class="blk" id="demo">
+    <div class="lbl">Interactive demo</div>
+    <h2>Run a scenario</h2>
+    <p>Each bar is one week's workload against the team's hours (the dark line). Change the team or the demand and watch which weeks turn red.</p>
+    <p class="note">Sample team and proposals made up for this demo. The effort hours per complexity level are illustrative, not the prototype's values.</p>
+    <div class="demo">
+      <div class="demo-grid">
+        <div>
+          <h3 style="margin-top:0">Team and demand</h3>
+          <div class="row"><label for="ppl">Proposal managers</label><b id="pplv"></b></div>
+          <input type="range" id="ppl" min="2" max="8" value="4"/>
+          <div class="row"><label for="hrs">Proposal hours per person per week</label><b id="hrsv"></b></div>
+          <input type="range" id="hrs" min="15" max="35" value="30"/>
+          <div class="row"><label for="dem">Demand change</label><b id="demv"></b></div>
+          <input type="range" id="dem" min="-30" max="50" step="10" value="0"/>
+          <div class="row"><label for="auto">Hours saved by automation</label><b id="autov"></b></div>
+          <input type="range" id="auto" min="0" max="40" step="5" value="0"/>
+          <label class="chk"><input type="checkbox" id="cx"/> Complex RFx share rises</label>
+          <div class="row" style="flex-wrap:wrap"><button type="button" class="ghost" data-p="base">Baseline</button><button type="button" class="ghost" data-p="grow">Demand +20%</button><button type="button" class="ghost" data-p="short">One fewer person</button><button type="button" class="ghost" data-p="ai">With automation</button></div>
+        </div>
+        <div>
+          <h3 style="margin-top:0">Next 6 weeks</h3>
+          <div id="weeks"></div>
+          <div class="two" style="margin-top:16px">
+            <div><div class="big" id="nw"></div><span class="small">more standard RFx the team can take this week</span></div>
+            <div><div class="big" id="nm"></div><span class="small">more over the next 4 weeks</span></div>
+          </div>
+          <p class="small" id="warn" style="margin-top:10px"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="analysis">
+    <div class="lbl">Analysis</div>
+    <h2>Backtest design</h2>
+    <div class="two">
+      <div class="card">
+        <h3>The method</h3>
+        <ol>
+          <li>For each past week, freeze the information available at the start of that week: staff, open requests, deadlines.</li>
+          <li>Run the model to estimate spare capacity.</li>
+          <li>Compare with what happened: work completed, new requests, backlog and late submissions.</li>
+          <li>Look first at weeks where the model showed room to spare but work still slipped.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>The trap I watch for</h3>
+        <p>Low throughput is ambiguous. A quiet week and a fully booked team can finish the same number of proposals. The difference is what came in and what was left waiting.</p>
+        <p>So before calling a gap a model error, I check incoming volume and backlog for that week.</p>
+      </div>
+    </div>
+    <h3>Scenarios worth testing</h3>
+    <p>Baseline, demand up 20%, one fewer person, hours saved by automation, and a higher share of complex requests. Keeping history, assumptions, demand, capacity and scenarios in separate tables makes each one easy to audit.</p>
+  </section>
+
+  <section class="blk sop" id="sop">
+    <div class="lbl">SOP</div>
+    <h2>Standard operating procedure: weekly capacity review</h2>
+    <p class="note">A proposed process for using the model, written by me. It is not an Amazon internal SOP.</p>
+    <div class="two">
+      <div>
+        <h3>Every week</h3>
+        <ol>
+          <li><b>Update staffing.</b> Record time off and other commitments for the coming weeks.</li>
+          <li><b>Log new requests.</b> Add each RFx with its complexity and due date.</li>
+          <li><b>Run the model.</b> Review spare capacity for the next six weeks.</li>
+          <li><b>Look at red weeks.</b> Decide whether to rebalance work, adjust deadlines or decline new requests.</li>
+          <li><b>Record decisions.</b> Write down what was accepted or declined and why.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Every month</h3>
+        <ol>
+          <li><b>Compare estimate with actual.</b> Check spare capacity against completed work and backlog.</li>
+          <li><b>Recalibrate effort.</b> Update hours per complexity level if they've drifted.</li>
+          <li><b>Review priorities.</b> Confirm the agreed criteria still fit the business.</li>
+        </ol>
+        <h3>Inputs needed</h3>
+        <ul><li>Team roster and time off</li><li>Open requests with complexity and due date</li><li>Historical throughput</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="results">
+    <div class="lbl">Status and reflection</div>
+    <h2>Where the work stood</h2>
+    <p>I presented the prototype to my skip-level manager, who encouraged me to continue, and it was in backtesting. The original complexity rules aren't available to me, so this page describes the inputs and the decision logic without claiming a validated forecast.</p>
+    <p>What I learned: the useful output isn't a forecast number but a conversation starter. "We can take two more standard bids this week, or one complex one" is something a manager can act on.</p>
+    <h3>More Amazon Business work</h3>
+    <div class="next">
+      <a href="deal-engine.html"><small>Case study</small><br/>Deal Engine: a bid/no-bid agent that puts the deal-breaker first</a>
+      <a href="draftrfx.html"><small>Case study</small><br/>DraftRFx: drafting 100+ question RFx answers in ~20 minutes</a>
+      <a href="leadership-dashboards.html"><small>Case study</small><br/>Leadership dashboards for win/loss and capability gaps</a>
+    </div>
+  </section>
+</main>
+<footer>© 2026 Carina Sun</footer>
+
+<script>
+{
+const EFF={routine:8,standard:16,complex:32};
+const OPEN=[['standard',1],['routine',1],['complex',2],['standard',2],['complex',3],['standard',3],['routine',3],['complex',4],['standard',4],['standard',4],['complex',5],['standard',5],['complex',6],['standard',6],['routine',6]];
+const $=id=>document.getElementById(id);
+const P={base:[4,30,0,0,false],grow:[4,30,20,0,false],short:[3,30,0,0,false],ai:[4,30,0,20,false]};
+function calc(){
+  const ppl=+$('ppl').value,hrs=+$('hrs').value,dem=+$('dem').value,au=+$('auto').value,cx=$('cx').checked;
+  $('pplv').textContent=ppl;$('hrsv').textContent=hrs+' h';$('demv').textContent=(dem>0?'+':'')+dem+'%';$('autov').textContent=au+'%';
+  const cap=ppl*hrs,load=Array(6).fill(0);
+  OPEN.forEach(([c,due])=>{let k=c;if(cx&&c==='standard')k='complex';const h=EFF[k]*(1+dem/100)*(1-au/100);for(let w=0;w<due;w++)load[w]+=h/due});
+  const mx=Math.max(cap,...load)*1.1;
+  $('weeks').innerHTML=load.map((l,i)=>`<div class="wk"><span>Week ${i+1}</span><div class="track"><div class="load ${l>cap?'over':''}" style="width:${l/mx*100}%"></div><div class="cap" style="left:${cap/mx*100}%"></div></div><b>${Math.round(l)} / ${cap} h</b></div>`).join('');
+  const std=EFF.standard*(1+dem/100)*(1-au/100);
+  $('nw').textContent=Math.max(0,Math.floor((cap-load[0])/std));
+  $('nm').textContent=Math.max(0,Math.floor(load.slice(0,4).reduce((a,l)=>a+Math.max(0,cap-l),0)/std));
+  const red=load.map((l,i)=>l>cap?i+1:0).filter(Boolean);
+  $('warn').textContent=red.length?`Over capacity in week ${red.join(', ')}. Rebalance, move a deadline, or decline new work for those weeks.`:'Every week fits within the team’s hours.';
+}
+['ppl','hrs','dem','auto','cx'].forEach(id=>$(id).addEventListener('input',calc));
+document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{const v=P[b.dataset.p];$('ppl').value=v[0];$('hrs').value=v[1];$('dem').value=v[2];$('auto').value=v[3];$('cx').checked=v[4];calc()}));
+calc();
+}
+</script>
+</body>
+</html>

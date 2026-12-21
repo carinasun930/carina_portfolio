@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Leadership dashboards | Carina Sun</title>
+<meta name="description" content="Case study: Amazon Quick dashboards Carina Sun built for Amazon Business leaders on RFx win/loss, capability gaps, Participating Addendum cycle time and team capacity. Overview, metric design, interactive sample dashboard and SOP."/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="case.css"/>
+<script src="../js/theme.js"></script>
+<style>
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.tile{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:14px}
+.tile b{display:block;font-family:'DM Serif Display',serif;font-size:1.8rem;font-weight:400;line-height:1.1}
+.tile span{font-size:.8rem;color:var(--mid)}
+.up{color:var(--ok)}.down{color:var(--bad)}
+.hb{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) 40px;gap:10px;align-items:center;margin:7px 0;font-size:.86rem}
+.hb .bar{height:16px}
+.cols{display:flex;align-items:flex-end;gap:8px;height:160px;padding-top:10px;border-bottom:1px solid var(--line)}
+.cols div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:.75rem;color:var(--mid)}
+.cols i{display:block;width:100%;max-width:44px;background:var(--grad);border-radius:6px 6px 0 0;transition:height .3s}
+.cols em{font-style:normal;font-weight:700;color:var(--dark);font-size:.78rem}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{background:var(--surface);color:var(--accent);border:1.5px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--grad);color:#fff;border-color:transparent}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in"><a class="logo" href="../index.html">Carina<span>.</span></a><div class="top-r"><a class="back" href="../index.html#projects">← All projects</a><button type="button" class="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false"><svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></button></div></div>
+  <nav class="toc" aria-label="Sections">
+    <a href="#overview">Overview</a><a href="#how">Metric design</a><a href="#demo">Demo</a><a href="#analysis">Analysis</a><a href="#sop">SOP</a><a href="#results">Results</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="kicker">Amazon Business · Bid Capture Technology Lead · 2026</span>
+    <h1>Leadership dashboards: why we win, why we lose, and <em>what's in the way</em></h1>
+    <p class="lede">I built Amazon Quick dashboards for L8–L10 leaders on RFx win/loss and capability gaps, Participating Addendum cycle time and real-time team capacity, and presented them to L8 leadership several times.</p>
+    <div class="facts">
+      <div class="fact"><b>L8–L10</b><span>leaders as the audience</span></div>
+      <div class="fact"><b>4 views</b><span>win/loss, capability gaps, PA cycle time, capacity</span></div>
+      <div class="fact"><b>Multiple</b><span>presentations to L8 leadership</span></div>
+    </div>
+    <div class="meta"><span class="tag">Amazon Quick</span><span class="tag">SQL</span><span class="tag">Metric design</span><span class="tag">Executive communication</span></div>
+  </div>
+
+  <section class="blk" id="overview">
+    <div class="lbl">Overview</div>
+    <h2>From "how many bids" to "what's blocking us"</h2>
+    <p>Leaders needed to see more than volume. A lost or declined bid often traces back to a capability the business doesn't have yet. Grouping those reasons shows which gaps are worth closing, and that links directly to the re-engage work: when a gap closes, the deals it blocked can be revisited.</p>
+  </section>
+
+  <section class="blk" id="how">
+    <div class="lbl">Metric design</div>
+    <h2>Four views, one question each</h2>
+    <div class="flow">
+      <div class="step"><b>Win/loss</b><p>Are we winning more of the bids we choose to pursue?</p></div>
+      <div class="step"><b>Capability gaps</b><p>Which missing capabilities cost us the most opportunities?</p></div>
+      <div class="step"><b>PA cycle time</b><p>How long do Participating Addendum agreements take, and where do they stall?</p></div>
+      <div class="step"><b>Team capacity</b><p>Can the team take on what's coming in?</p></div>
+    </div>
+    <h3>Principles</h3>
+    <ul>
+      <li>Define every denominator up front, for example win rate over submitted bids, not over all RFx received.</li>
+      <li>Show trends with the latest change, not single snapshots.</li>
+      <li>Every chart answers a question a leader actually asks.</li>
+    </ul>
+  </section>
+
+  <section class="blk" id="demo">
+    <div class="lbl">Interactive demo</div>
+    <h2>A sample dashboard</h2>
+    <p class="note">All numbers are made up for this demo. They are not Amazon data.</p>
+    <div class="demo">
+      <div class="seg" role="group" aria-label="Customer segment"><button type="button" data-s="all" aria-pressed="true">All segments</button><button type="button" data-s="edu" aria-pressed="false">Education</button><button type="button" data-s="gov" aria-pressed="false">State &amp; local</button><button type="button" data-s="hc" aria-pressed="false">Healthcare</button></div>
+      <div class="tiles" id="tiles"></div>
+      <div class="demo-grid">
+        <div>
+          <h3 style="margin-top:0">Win rate by quarter</h3>
+          <div class="cols" id="win"></div>
+        </div>
+        <div>
+          <h3 style="margin-top:0">Top capability gaps (opportunities affected)</h3>
+          <div id="gaps"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="analysis">
+    <div class="lbl">Analysis</div>
+    <h2>Reading the numbers carefully</h2>
+    <div class="two">
+      <div class="card"><h3>Win rate needs context</h3><p>Win rate can rise just because the team declines harder bids. That's why the sample dashboard shows it next to the number of bids pursued, so a higher rate from fewer bids isn't mistaken for progress.</p></div>
+      <div class="card"><h3>Gaps need a common label</h3><p>Loss reasons come in as free text. Mapping them to a short list of capability categories is what makes the ranking meaningful, and the mapping itself needs review as new reasons appear.</p></div>
+    </div>
+  </section>
+
+  <section class="blk sop" id="sop">
+    <div class="lbl">SOP</div>
+    <h2>Standard operating procedure: keeping the dashboards trustworthy</h2>
+    <p class="note">A general guide written by me, not Amazon's internal SOP.</p>
+    <ol>
+      <li><b>Record outcomes consistently.</b> Every bid gets an outcome and, if lost or declined, a reason from the agreed category list.</li>
+      <li><b>Refresh and check.</b> After each data refresh, check row counts and totals against the source before sharing.</li>
+      <li><b>Review gap categories monthly.</b> Map new free-text reasons and retire categories that no longer apply.</li>
+      <li><b>Prepare the leadership read-out.</b> Lead with the change since last time, the top gaps, and the decision you're asking for.</li>
+      <li><b>Log follow-ups.</b> Track which gaps leadership chose to act on, so the next review can check progress.</li>
+    </ol>
+  </section>
+
+  <section class="blk" id="results">
+    <div class="lbl">Results</div>
+    <h2>What changed</h2>
+    <ul>
+      <li>Leaders up to L10 got one place to see win/loss, capability gaps, PA cycle time and team capacity.</li>
+      <li>I presented the dashboards to L8 leadership multiple times.</li>
+    </ul>
+    <h3>More Amazon Business work</h3>
+    <div class="next">
+      <a href="deal-engine.html"><small>Case study</small><br/>Deal Engine: a bid/no-bid agent that puts the deal-breaker first</a>
+      <a href="draftrfx.html"><small>Case study</small><br/>DraftRFx: drafting 100+ question RFx answers in ~20 minutes</a>
+      <a href="capacity-planning.html"><small>Case study</small><br/>Capacity planning: how much more work can the team take on?</a>
+    </div>
+  </section>
+</main>
+<footer>© 2026 Carina Sun</footer>
+
+<script>
+{
+const D={
+ all:{win:[31,34,33,38],bids:[52,48,55,50],pa:41,cap:82,gaps:[['Local warehouse requirement',18],['Specialty product category',14],['Custom invoicing format',11],['Required certification',9],['On-site services',6]]},
+ edu:{win:[36,39,37,44],bids:[20,18,22,21],pa:35,cap:78,gaps:[['Specialty product category',8],['Custom invoicing format',6],['Local warehouse requirement',5],['Required certification',3],['On-site services',2]]},
+ gov:{win:[27,30,29,33],bids:[22,20,23,19],pa:48,cap:88,gaps:[['Local warehouse requirement',10],['Required certification',5],['Custom invoicing format',4],['On-site services',3],['Specialty product category',2]]},
+ hc:{win:[29,31,32,35],bids:[10,10,10,10],pa:39,cap:80,gaps:[['Specialty product category',4],['Required certification',3],['Local warehouse requirement',3],['On-site services',2],['Custom invoicing format',1]]}
+};
+const Q=['Q1','Q2','Q3','Q4'];const $=id=>document.getElementById(id);
+function draw(k){
+  const d=D[k],w=d.win,ch=w[3]-w[2];
+  $('tiles').innerHTML=[[w[3]+'%','Win rate, Q4',(ch>=0?'<span class="up">▲ ':'<span class="down">▼ ')+Math.abs(ch)+' pts vs Q3</span>'],[d.bids[3],'Bids pursued, Q4',''],[d.pa+' days','Median PA cycle time',''],[d.cap+'%','Team capacity in use','']].map(t=>`<div class="tile"><b>${t[0]}</b><span>${t[1]}</span><br/><span>${t[2]}</span></div>`).join('');
+  $('win').innerHTML=w.map((v,i)=>`<div><em>${v}%</em><i style="height:${v*2.6}%"></i>${Q[i]} · ${d.bids[i]} bids</div>`).join('');
+  const mx=d.gaps[0][1];
+  $('gaps').innerHTML=d.gaps.map(g=>`<div class="hb"><span>${g[0]}</span><div class="bar"><i style="width:${g[1]/mx*100}%"></i></div><b>${g[1]}</b></div>`).join('');
+}
+document.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw(b.dataset.s)}));
+draw('all');
+}
+</script>
+</body>
+</html>

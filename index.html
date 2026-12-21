@@ -6,13 +6,13 @@
 <title>Carina Sun | Data Scientist | AI Engineer | From Psychology</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"/>
 <style>
-  :root{--cream:#FAF8F4;--dark:#1A1A2E;--accent:#7C6FCD;--accent2:#C084FC;--mid:#4A4A6A;--light:#E8E4FF;--grad:linear-gradient(135deg,#7C6FCD 0%,#C084FC 100%);}
+  :root{--line:rgba(124,111,205,.18);--cream:#FAF8F4;--dark:#1A1A2E;--accent:#7C6FCD;--accent2:#C084FC;--mid:#4A4A6A;--light:#E8E4FF;--grad:linear-gradient(135deg,#7C6FCD 0%,#C084FC 100%);}
   *{margin:0;padding:0;box-sizing:border-box;}
   html{scroll-behavior:smooth;}
   body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark);overflow-x:hidden;}
 
   /* NAV */
-  nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 60px;display:flex;justify-content:space-between;align-items:center;background:rgba(250,248,244,0.88);backdrop-filter:blur(12px);border-bottom:1px solid rgba(124,111,205,0.1);}
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 60px;display:flex;justify-content:space-between;align-items:center;background:var(--navbg);backdrop-filter:blur(12px);border-bottom:1px solid rgba(124,111,205,0.1);}
   .logo{font-family:'DM Serif Display',serif;font-size:1.3rem;color:var(--dark);text-decoration:none;}
   .logo span{color:var(--accent);}
   .nav-links{display:flex;gap:36px;list-style:none;}
@@ -55,7 +55,7 @@
   .section-center{text-align:center;max-width:620px;margin:0 auto;}
 
   /* ABOUT */
-  .about{background:#fff;}
+  .about{background:var(--surface);}
   .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;max-width:1100px;margin:0 auto;}
   .about-text{color:var(--mid);line-height:1.8;font-size:1rem;}
   .about-text p{margin-bottom:18px;}
@@ -75,7 +75,7 @@
   .inst-logo-box .logo-placeholder{font-size:.65rem;font-weight:600;color:rgba(124,111,205,.4);text-align:center;padding:4px;}
 
   /* SKILLS */
-  .skills{background:var(--dark);color:#fff;}
+  .skills{background:var(--night);color:#fff;}
   .skills .section-label{color:var(--accent2);}
   .skills .section-title{color:#fff;}
   .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1100px;margin:48px auto 0;}
@@ -98,13 +98,13 @@
   .exp-role{font-size:.8rem;font-weight:600;color:var(--accent);background:var(--light);padding:4px 12px;border-radius:50px;display:inline-block;margin-bottom:10px;}
   .exp-desc{font-size:.9rem;color:var(--mid);line-height:1.7;}
   .exp-stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;}
-  .exp-stat{background:var(--dark);border-radius:14px;padding:10px 18px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:90px;}
+  .exp-stat{background:var(--night);border-radius:14px;padding:10px 18px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:90px;}
   .exp-stat-num{font-family:'DM Serif Display',serif;font-size:1.2rem;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:700;line-height:1.1;}
   .exp-stat-label{font-size:.7rem;color:rgba(255,255,255,.45);font-weight:500;text-transform:uppercase;letter-spacing:.04em;}
 
 
   /* TUTORING */
-  .tutoring{background:#fff;}
+  .tutoring{background:var(--surface);}
   .tutor-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1100px;margin:48px auto 0;}
   .tutor-card{border:1px solid rgba(124,111,205,.15);border-radius:22px;padding:32px;transition:all .3s;position:relative;overflow:hidden;}
   .tutor-card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 16px 40px rgba(124,111,205,.1);}
@@ -116,7 +116,7 @@
   .tutor-badge{display:inline-block;background:var(--light);color:var(--accent);font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:50px;margin-top:14px;}
 
   /* RESEARCH */
-  .research{background:var(--dark);color:#fff;}
+  .research{background:var(--night);color:#fff;}
   .research .section-label{color:var(--accent2);}
   .research .section-title{color:#fff;}
   .research-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;max-width:1100px;margin:48px auto 0;align-items:start;}
@@ -147,9 +147,16 @@
   .proj-desc{font-size:.87rem;color:var(--mid);line-height:1.7;}
   .proj-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px;}
   .proj-tag{background:var(--light);color:var(--accent);padding:4px 12px;border-radius:50px;font-size:.74rem;font-weight:600;}
+  .proj-link{display:block;text-decoration:none;color:inherit;}
+  .proj-org{font-size:.75rem;font-weight:700;color:var(--accent);margin-bottom:6px;}
+  .proj-more{margin-top:18px;font-size:.82rem;font-weight:700;color:var(--accent);}
+  .proj-link:hover .proj-more{text-decoration:underline;}
+  .exp-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+  .exp-links a{font-size:.8rem;font-weight:600;color:var(--accent);text-decoration:none;border:1px solid rgba(124,111,205,.3);padding:5px 12px;border-radius:50px;transition:all .2s;}
+  .exp-links a:hover{background:var(--light);border-color:var(--accent);}
 
   /* CONTACT */
-  .contact{background:#fff;text-align:center;}
+  .contact{background:var(--surface);text-align:center;}
   .contact-sub{color:var(--mid);font-size:1rem;margin-bottom:48px;max-width:500px;margin-left:auto;margin-right:auto;}
   .contact-form{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:16px;text-align:left;}
   .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
@@ -164,10 +171,54 @@
   .contact-link{color:var(--mid);text-decoration:none;font-size:.85rem;font-weight:500;transition:color .2s;}
   .contact-link:hover{color:var(--accent);}
 
-  footer{background:var(--dark);padding:24px 60px;display:flex;justify-content:space-between;align-items:center;}
+  footer{background:var(--night);padding:24px 60px;display:flex;justify-content:space-between;align-items:center;}
   .footer-copy{font-size:.8rem;color:rgba(255,255,255,.3);}
   .footer-brand{font-family:'DM Serif Display',serif;font-size:1rem;color:rgba(255,255,255,.4);}
 
+
+  /* REDESIGN */
+  .progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:200;}
+  .nav-links a.active{color:var(--accent);}
+  .hero-hi{font-family:'DM Serif Display',serif;font-style:italic;font-size:1.5rem;color:var(--accent);margin-bottom:10px;}
+  .hero h1{font-size:clamp(2.4rem,4.2vw,4.2rem);}
+  .hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px;padding-top:28px;border-top:1px solid rgba(124,111,205,.18);}
+  .hero-stats b{display:block;font-family:'DM Serif Display',serif;font-weight:400;font-size:1.9rem;line-height:1.1;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+  .hero-stats span{font-size:.8rem;color:var(--mid);line-height:1.4;display:block;margin-top:4px;}
+  .how{background:var(--cream);}
+  .how-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;max-width:1100px;margin:48px auto 0;counter-reset:how;}
+  .how-card{position:relative;background:var(--surface);border:1px solid rgba(124,111,205,.15);border-radius:22px;padding:30px;transition:transform .3s,box-shadow .3s;}
+  .how-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(124,111,205,.12);}
+  .how-n{font-family:'DM Serif Display',serif;font-size:1.5rem;color:var(--dark);margin-bottom:10px;}
+  .how-n::before{counter-increment:how;content:counter(how);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--grad);color:#fff;font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:700;margin-right:12px;vertical-align:middle;}
+  .how-card p{color:var(--mid);font-size:.92rem;line-height:1.7;}
+  .exp-list{position:relative;}
+  .exp-list::before{content:'';position:absolute;top:44px;bottom:44px;left:200px;width:2px;background:linear-gradient(var(--accent),rgba(192,132,252,.15));}
+  .exp-item{position:relative;}
+  .exp-item::before{content:'';position:absolute;top:42px;left:195px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:3px solid var(--accent);z-index:1;}
+  .exp-item:first-child::before{background:var(--accent);box-shadow:0 0 0 6px rgba(124,111,205,.18);}
+  .play{background:var(--night);color:#fff;}
+  .play .section-label{color:var(--accent2);}
+  .play .section-title{color:#fff;}
+  .play-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;align-items:center;max-width:1100px;margin:0 auto;}
+  .play-text{color:rgba(255,255,255,.75);line-height:1.75;margin-bottom:26px;max-width:46ch;}
+  .play-link{display:inline-block;border-color:var(--accent2);color:#fff;}
+  .play-note{font-size:.78rem;color:rgba(255,255,255,.45);margin-top:16px;}
+  .play-box{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:28px;}
+  .play-box label{display:flex;justify-content:space-between;font-size:.88rem;font-weight:600;color:rgba(255,255,255,.85);margin-top:10px;}
+  .play-box input[type=range]{width:100%;accent-color:var(--accent2);height:30px;}
+  .play-chk{justify-content:flex-start!important;gap:12px;align-items:center;min-height:44px;margin-top:14px!important;cursor:pointer;}
+  .play-chk input{width:20px;height:20px;accent-color:#ef6b6b;flex:none;}
+  .play-out{margin-top:18px;border-radius:16px;padding:18px 20px;transition:background .3s;}
+  .play-out b{display:block;font-family:'DM Serif Display',serif;font-weight:400;font-size:1.7rem;}
+  .play-out span{font-size:.88rem;opacity:.9;}
+  .play-out.go{background:#2f9e6b;}.play-out.maybe{background:#d9822b;}.play-out.no{background:#d64545;}
+  .proj-link{position:relative;}
+  .proj-link::after{content:'';position:absolute;inset:-1px;border-radius:24px;padding:1.5px;background:var(--grad);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s;pointer-events:none;}
+  .proj-link:hover::after{opacity:1;}
+  a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent2);outline-offset:3px;}
+  @media(max-width:1000px){.how-grid{grid-template-columns:1fr;}.play-inner{grid-template-columns:1fr;gap:32px;}}
+  @media(max-width:680px){.hero-stats{grid-template-columns:1fr;gap:14px;}.exp-list::before,.exp-item::before{display:none;}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}html{scroll-behavior:auto;}}
   @media(max-width:1000px){
     .hero-inner{grid-template-columns:1fr;padding:0 32px;}
     .hero-content{padding-right:0;}
@@ -187,35 +238,52 @@
     .form-row{grid-template-columns:1fr;}
     footer{flex-direction:column;gap:8px;text-align:center;padding:20px;}
   }
+  .theme-toggle{display:inline-grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--accent);cursor:pointer;transition:border-color .2s}
+  .theme-toggle:hover{border-color:var(--accent)}
+  .theme-toggle .i-sun{display:none}
+  :root[data-theme=dark] .theme-toggle .i-sun{display:block}
+  :root[data-theme=dark] .theme-toggle .i-moon{display:none}
+  :root{--surface:#fff;--night:#1A1A2E;--navbg:rgba(250,248,244,.88);color-scheme:light}
+  :root[data-theme=dark]{--cream:#121220;--surface:#1c1b2e;--dark:#ECEAF6;--mid:#b6b3cc;--light:#2c2750;--accent:#a497f2;--night:#0b0b14;--navbg:rgba(18,18,32,.88);--line:rgba(164,151,242,.24);color-scheme:dark}
+  mark{color:#1A1A2E}
+  .nav-right{display:flex;align-items:center;gap:12px;}
 </style>
+<script src="js/theme.js"></script>
 </head>
 <body>
 
 <!-- NAV -->
+<div class="progress" aria-hidden="true"></div>
 <nav>
   <a href="#" class="logo">Carina<span>.</span></a>
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
     <li><a href="#tutoring">Teaching</a></li>
     <li><a href="#research">Research</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
-  <a href="#contact" class="nav-cta">Get in Touch</a>
+  <div class="nav-right"><button type="button" class="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false"><svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></button><a href="#contact" class="nav-cta">Get in Touch</a></div>
 </nav>
 
 <!-- HERO -->
 <section class="hero">
   <div class="hero-inner">
     <div class="hero-content">
-      <div class="hero-tag">Available for full-time roles · May 2026</div>
-      <h1>Hi, I'm <em>Carina Sun.</em></h1>
-      <h1>Data Scientist &amp;<br/>AI Engineer &amp;<br/>From Psychology.</h1>
-      <p class="hero-sub">I specialize in agentic AI systems, LLM pipelines, and scalable analytics — blending behavioral science with applied machine learning to build human-centered AI.</p>
+      <div class="hero-tag">Open to new opportunities · December 2026</div>
+      <div class="hero-hi">Hi, I'm Carina Sun.</div>
+      <h1>I learn how a team <em>actually works,</em> then build the AI they'll use.</h1>
+      <p class="hero-sub">Data scientist and AI engineer with a psychology background. As Bid Capture Technology Lead at Amazon, I build AI agents that help proposal teams decide which deals to pursue and answer them faster.</p>
       <div class="hero-btns">
-        <a href="#experience" class="btn-primary">View My Work</a>
+        <a href="#projects" class="btn-primary">See Case Studies</a>
         <a href="#contact" class="btn-secondary">Contact Me</a>
+      </div>
+      <div class="hero-stats">
+        <div><b class="count">&lt;8 wks</b><span>to build and deploy a bid/no-bid agent</span></div>
+        <div><b class="count">~20 min</b><span>to draft a 100+ question RFx</span></div>
+        <div><b class="count">100+</b><span>grad students taught machine learning</span></div>
       </div>
     </div>
     <div class="hero-photo-col">
@@ -236,8 +304,8 @@
       <div class="section-label">About Me</div>
       <h2 class="section-title">Where Data Meets <em>Human Insight</em></h2>
       <div class="about-text">
-        <p>I'm a Data Scientist & AI Engineer completing my Master's in Data Science at NYU, with a background in rigorous quantitative methods and the psychological nuances of human behavior.</p>
-        <p>My work spans production ETL systems at Amazon, multi-agent AI architectures at the United Nations, and ML research on large language models — always with an emphasis on building systems that are not just powerful, but purposeful.</p>
+        <p>I'm a Data Scientist & AI Engineer with a Master's in Data Science from NYU and an honors degree in Psychology, so I care as much about how people make decisions as about the models behind them.</p>
+        <p>My work spans AI agents and leadership dashboards for Amazon Business proposal teams, a multi-agent analytics system for the United Nations, and ML research on large language models — always with an emphasis on building systems that are not just powerful, but purposeful.</p>
         <p>My psychology background gives me an edge in designing models that account for behavioral patterns, not just data patterns.</p>
       </div>
     </div>
@@ -248,7 +316,7 @@
           <div class="edu-school">New York University</div>
           <div class="edu-deg">Master of Science in Data Science</div>
           <div class="edu-deg" style="margin-top:6px;font-size:.78rem;">Machine Learning · Deep Learning · NLP · Causal Inference · Big Data Systems</div>
-          <div class="edu-detail">Expected May 2026</div>
+          <div class="edu-detail">Graduated May 2026</div>
         </div>
         <div class="edu-item">
           <div class="edu-school">New York University</div>
@@ -271,6 +339,19 @@
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- HOW I WORK -->
+<section class="how" id="how">
+  <div class="section-center">
+    <div class="section-label">How I Work</div>
+    <h2 class="section-title">Psychology First, <em>Then Code</em></h2>
+  </div>
+  <div class="how-grid">
+    <div class="how-card"><div class="how-n">Listen</div><p>I interview the people doing the work and map the decision they actually make. That's how a manager's comment about waiting on a separate tool turned into a faster bid review.</p></div>
+    <div class="how-card"><div class="how-n">Build</div><p>I prototype fast and demo early, split into parts that can be tested on their own, so feedback arrives while it's still cheap to change course.</p></div>
+    <div class="how-card"><div class="how-n">Get it used</div><p>I pilot with real users, keep a person in charge of the final call, and measure whether the tool changes how the work gets done.</p></div>
   </div>
 </section>
 
@@ -322,25 +403,25 @@
   </div>
   <div class="exp-list">
     <div class="exp-item">
-      <div class="exp-meta"><div class="exp-date">May – Aug 2025</div><div class="exp-loc">New York, NY</div></div>
+      <div class="exp-meta"><div class="exp-date">Aug 2026 – Present</div><div class="exp-loc">New York, NY</div></div>
       <div>
         <div class="exp-company">Amazon</div>
-        <div class="exp-role">Business Intelligence Engineer</div>
-        <div class="exp-desc">Built production ETL pipelines and predictive models to automate supplier evaluations, drive executive strategy, and scale platform capacity.</div>
+        <div class="exp-role">Bid Capture Technology Lead</div>
+        <div class="exp-desc">Built and deployed Deal Engine, a bid/no-bid AI agent in Salesforce on Amazon Quick, in under 8 weeks against a ~$500K build estimate. Its skills cover pricing, coverage, compliance, category and market basket, and hard blockers override the weighted score so one deal-breaker can't be averaged away. Also built DraftRFx, a BM25 retrieval agent that drafts answers to 100+ question RFx questionnaires and writes them back into the customer's own file, plus Amazon Quick dashboards on win/loss, capability gaps and team capacity for L8–L10 leaders.</div>
         <div class="exp-stats">
-          <div class="exp-stat"><span class="exp-stat-num">↑65%</span><span class="exp-stat-label">Data Velocity</span></div>
-          <div class="exp-stat"><span class="exp-stat-num">↓90%+</span><span class="exp-stat-label">Entry Errors</span></div>
-          <div class="exp-stat"><span class="exp-stat-num">3×</span><span class="exp-stat-label">Platform Scale</span></div>
-          <div class="exp-stat"><span class="exp-stat-num">500+</span><span class="exp-stat-label">Eng. Hrs Saved</span></div>
+          <div class="exp-stat"><span class="exp-stat-num">&lt;8 wks</span><span class="exp-stat-label">vs. ~$500K Estimate</span></div>
+          <div class="exp-stat"><span class="exp-stat-num">3d → 10m</span><span class="exp-stat-label">RFx Review</span></div>
+          <div class="exp-stat"><span class="exp-stat-num">~20 min</span><span class="exp-stat-label">RFx First Draft</span></div>
         </div>
+        <div class="exp-links"><a href="projects/deal-engine.html">Deal Engine →</a><a href="projects/draftrfx.html">DraftRFx →</a><a href="projects/capacity-planning.html">Capacity Planning →</a><a href="projects/leadership-dashboards.html">Leadership Dashboards →</a></div>
       </div>
     </div>
     <div class="exp-item">
-      <div class="exp-meta"><div class="exp-date">Sep 2025 – Present</div><div class="exp-loc">New York, NY</div></div>
+      <div class="exp-meta"><div class="exp-date">Sep 2025 – May 2026</div><div class="exp-loc">New York, NY</div></div>
       <div>
         <div class="exp-company">United Nations</div>
-        <div class="exp-role">AI Engineer, Capstone</div>
-        <div class="exp-desc">Architecting a modular multi-agent AI system with LangGraph to automate data analysis and anomaly detection across international procurement records.</div>
+        <div class="exp-role">AI Engineer, Capstone Project</div>
+        <div class="exp-desc">Architected a modular multi-agent analytics system with GPT-4o and LangGraph that automates data cleaning, EDA and anomaly detection for UNDP procurement data. Self-debugging loops generate and refine Python scripts, producing reproducible analysis without human intervention.</div>
         <div class="exp-stats">
           <div class="exp-stat"><span class="exp-stat-num">50K+</span><span class="exp-stat-label">Records</span></div>
           <div class="exp-stat"><span class="exp-stat-num">~85%</span><span class="exp-stat-label">Anomaly Precision</span></div>
@@ -350,15 +431,48 @@
       </div>
     </div>
     <div class="exp-item">
+      <div class="exp-meta"><div class="exp-date">May – Aug 2025</div><div class="exp-loc">New York, NY</div></div>
+      <div>
+        <div class="exp-company">Amazon</div>
+        <div class="exp-role">Business Intelligence Engineer</div>
+        <div class="exp-desc">Automated cross-functional reporting and presented behavioral analytics to L8+ leadership, shaping the Supplier Track roadmap. Engineered backend logic and API integrations that standardized performance scoring across distributed systems, letting the platform scale to 3× more suppliers.</div>
+        <div class="exp-stats">
+          <div class="exp-stat"><span class="exp-stat-num">↓45%</span><span class="exp-stat-label">Stakeholder Data Latency</span></div>
+          <div class="exp-stat"><span class="exp-stat-num">3×</span><span class="exp-stat-label">Suppliers Supported</span></div>
+          <div class="exp-stat"><span class="exp-stat-num">500+</span><span class="exp-stat-label">Eng. Hrs Saved / Yr</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="exp-item">
       <div class="exp-meta"><div class="exp-date">Jun – Aug 2023</div><div class="exp-loc">New York, NY</div></div>
       <div>
         <div class="exp-company">Omnicom Media Group</div>
         <div class="exp-role">Marketing Data Analyst</div>
-        <div class="exp-desc">Designed ETL pipelines and Tableau dashboards to centralize ad performance data, and ran A/B tests on media buy strategies to optimize campaign ROI.</div>
+        <div class="exp-desc">Ran A/B tests on media buy strategies and analyzed lift metrics, aligning spend with consumer decision-making behavior to improve campaign ROI.</div>
         <div class="exp-stats">
           <div class="exp-stat"><span class="exp-stat-num">↑12%</span><span class="exp-stat-label">ROI Improvement</span></div>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLAYGROUND -->
+<section class="play" id="play">
+  <div class="play-inner">
+    <div>
+      <div class="section-label">Try It</div>
+      <h2 class="section-title">Bid or <em>no-bid?</em></h2>
+      <p class="play-text">One idea from my Deal Engine work: a great overall score shouldn't hide a deal-breaker. Move the sliders, then switch on the blocker.</p>
+      <a class="btn-secondary play-link" href="projects/deal-engine.html#demo">Open the full demo →</a>
+      <p class="play-note">Sample numbers for illustration only.</p>
+    </div>
+    <div class="play-box">
+      <label for="pl-price">Pricing <b id="pl-price-v"></b></label><input type="range" id="pl-price" min="0" max="100" value="80"/>
+      <label for="pl-cov">Catalog coverage <b id="pl-cov-v"></b></label><input type="range" id="pl-cov" min="0" max="100" value="90"/>
+      <label for="pl-comp">Compliance <b id="pl-comp-v"></b></label><input type="range" id="pl-comp" min="0" max="100" value="85"/>
+      <label class="play-chk"><input type="checkbox" id="pl-block"/> Customer requires an in-state warehouse we don't have</label>
+      <div class="play-out" id="pl-out" aria-live="polite"></div>
     </div>
   </div>
 </section>
@@ -453,6 +567,38 @@
       <div class="proj-desc">Production ETL and XGBoost churn prediction system that scaled platform capacity 3× and drove significant gains in data velocity, precision, and engineering efficiency.</div>
       <div class="proj-tags"><span class="proj-tag">XGBoost</span><span class="proj-tag">AWS</span><span class="proj-tag">ETL</span><span class="proj-tag">Python</span></div>
     </div>
+    <a class="proj-card proj-link" href="projects/deal-engine.html">
+      <div class="proj-num">04</div>
+      <div class="proj-org">Amazon Business · Case study</div>
+      <div class="proj-title">Deal Engine: Bid/No-Bid AI Agent</div>
+      <div class="proj-desc">A bid/no-bid agent in Salesforce, built in under 8 weeks against a ~$500K estimate. Five skills plus a blocker check, so one deal-breaker can't be averaged away. First recommendation in 10 minutes instead of 3 days.</div>
+      <div class="proj-tags"><span class="proj-tag">AI Agents</span><span class="proj-tag">Amazon Quick</span><span class="proj-tag">Salesforce</span><span class="proj-tag">Python</span></div>
+      <div class="proj-more">Overview · Demo · Analysis · SOP →</div>
+    </a>
+    <a class="proj-card proj-link" href="projects/draftrfx.html">
+      <div class="proj-num">05</div>
+      <div class="proj-org">Amazon Business · Case study</div>
+      <div class="proj-title">DraftRFx: RFx Response Agent</div>
+      <div class="proj-desc">Drafts answers to 100+ question RFx questionnaires by ranking 900+ past answers with BM25, then writes approved answers back into the customer's own file. First drafts in ~20 minutes instead of 3–7 days.</div>
+      <div class="proj-tags"><span class="proj-tag">BM25</span><span class="proj-tag">Retrieval</span><span class="proj-tag">Python</span><span class="proj-tag">Excel automation</span></div>
+      <div class="proj-more">Overview · Demo · Analysis · SOP →</div>
+    </a>
+    <a class="proj-card proj-link" href="projects/capacity-planning.html">
+      <div class="proj-num">06</div>
+      <div class="proj-org">Amazon Business · Case study</div>
+      <div class="proj-title">Proposal Team Capacity Planning</div>
+      <div class="proj-desc">A Python prototype that estimates how much more work the team can take on each week and month, from effort, complexity, deadlines, staffing and throughput. Presented to senior management; in backtesting.</div>
+      <div class="proj-tags"><span class="proj-tag">Python</span><span class="proj-tag">Forecasting</span><span class="proj-tag">Scenario analysis</span><span class="proj-tag">Backtesting</span></div>
+      <div class="proj-more">Overview · Demo · Analysis · SOP →</div>
+    </a>
+    <a class="proj-card proj-link" href="projects/leadership-dashboards.html">
+      <div class="proj-num">07</div>
+      <div class="proj-org">Amazon Business · Case study</div>
+      <div class="proj-title">Leadership Dashboards</div>
+      <div class="proj-desc">Amazon Quick dashboards for L8–L10 leaders on RFx win/loss, capability gaps, Participating Addendum cycle time and team capacity, presented to L8 leadership multiple times.</div>
+      <div class="proj-tags"><span class="proj-tag">Amazon Quick</span><span class="proj-tag">SQL</span><span class="proj-tag">Metric design</span><span class="proj-tag">Executive reporting</span></div>
+      <div class="proj-more">Overview · Demo · Analysis · SOP →</div>
+    </a>
   </div>
 </section>
 
@@ -460,14 +606,14 @@
 <section class="contact" id="contact">
   <div class="section-label" style="color:var(--accent);">Get In Touch</div>
   <h2 class="section-title" style="max-width:600px;margin:0 auto 16px;">Let's Build Something <em>Together</em></h2>
-  <p class="contact-sub">Open to full-time roles starting May 2026 — Data Science, AI Engineering, and ML.</p>
+  <p class="contact-sub">Open to full-time roles as of December 2026 — Data Science, AI Engineering, and ML.</p>
   <form class="contact-form" action="https://formspree.io/f/xjgedjbw" method="POST">
     <div class="form-row">
       <div class="form-group"><label>Name</label><input type="text" name="name" placeholder="Your name"/></div>
       <div class="form-group"><label>Email</label><input type="email" name="email" placeholder="your@email.com"/></div>
     </div>
     <div class="form-group"><label>Subject</label><input type="text" name="subject" placeholder="Opportunity, collaboration, etc."/></div>
-    <div class="form-group"><label>Message</label><textarea placeholder="Tell me about the role or project..."></textarea></div>
+    <div class="form-group"><label>Message</label><textarea name="message" placeholder="Tell me about the role or project..."></textarea></div>
     <button type="submit" class="submit-btn">Send Message ✦</button>
   </form>
   <div class="contact-links">
@@ -493,10 +639,45 @@ function handleSubmit(e){
 const obs=new IntersectionObserver(entries=>{
   entries.forEach(el=>{if(el.isIntersecting){el.target.style.opacity=1;el.target.style.transform='translateY(0)';}});
 },{threshold:0.08});
-document.querySelectorAll('.exp-item,.proj-card,.skill-card,.tutor-card,.research-link').forEach(el=>{
+document.querySelectorAll('.exp-item,.proj-card,.skill-card,.tutor-card,.research-link,.how-card').forEach(el=>{
   el.style.opacity=0;el.style.transform='translateY(22px)';el.style.transition='opacity .5s ease,transform .5s ease';
   obs.observe(el);
 });
+
+{
+const prog=document.querySelector('.progress');
+const links=[...document.querySelectorAll('.nav-links a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+function onScroll(){
+  const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  let cur=null;secs.forEach(s=>{if(s.getBoundingClientRect().top<140)cur=s.id});
+  links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cobs=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;cobs.unobserve(e.target);
+  const el=e.target,txt=el.textContent,m=txt.match(/^(\D*)(\d+)(\D*)$/);
+  if(!m||reduce)return;
+  const end=+m[2],t0=performance.now();
+  const step=t=>{const k=Math.min(1,(t-t0)/900),v=Math.round(end*(1-Math.pow(1-k,3)));el.textContent=m[1]+v+m[3];if(k<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+}),{threshold:.6});
+document.querySelectorAll('.exp-stat-num,.hero-stats b').forEach(el=>cobs.observe(el));
+
+const $=id=>document.getElementById(id);
+function play(){
+  const p=+$('pl-price').value,c=+$('pl-cov').value,k=+$('pl-comp').value,blk=$('pl-block').checked;
+  $('pl-price-v').textContent=p;$('pl-cov-v').textContent=c;$('pl-comp-v').textContent=k;
+  const sc=Math.round(p*.4+c*.35+k*.25),o=$('pl-out');
+  if(blk){o.className='play-out no';o.innerHTML='<b>No-bid</b><span>Score '+sc+', but the blocker overrides it. One deal-breaker can\'t be averaged away.</span>'}
+  else if(sc>=75){o.className='play-out go';o.innerHTML='<b>Bid</b><span>Score '+sc+' with no blockers. On to human review.</span>'}
+  else if(sc>=60){o.className='play-out maybe';o.innerHTML='<b>Review</b><span>Score '+sc+'. Look at the weakest area before deciding.</span>'}
+  else{o.className='play-out no';o.innerHTML='<b>Lean no-bid</b><span>Score '+sc+'. Pricing or coverage needs a closer look.</span>'}
+}
+['pl-price','pl-cov','pl-comp','pl-block'].forEach(id=>$(id).addEventListener('input',play));play();
+}
 </script>
 </body>
 </html>
