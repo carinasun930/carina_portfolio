@@ -260,6 +260,8 @@
   :root[data-theme=dark]{--cream:#121220;--surface:#1c1b2e;--dark:#ECEAF6;--mid:#b6b3cc;--light:#2c2750;--accent:#a497f2;--night:#0b0b14;--navbg:rgba(18,18,32,.88);--line:rgba(164,151,242,.24);color-scheme:dark}
   mark{color:#1A1A2E}
   .nav-right{display:flex;align-items:center;gap:12px;}
+@media(min-width:761px){.proj-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.proj-grid>.proj-card:last-child{grid-column:1/-1}}
+@media(max-width:760px){.proj-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 <script src="js/theme.js"></script>
 </head>
@@ -290,7 +292,7 @@
       <h1>I learn how a team <em>actually works,</em> then build the AI they'll use.</h1>
       <p class="hero-sub">Data scientist and AI engineer with a psychology background. As Bid Capture Technology Lead at Amazon, I build AI agents that help proposal teams decide which deals to pursue and answer them faster.</p>
       <div class="hero-btns">
-        <a href="#projects" class="btn-primary">See Case Studies</a>
+        <a href="#projects" class="btn-primary">Explore projects</a>
         <a href="#contact" class="btn-secondary">Contact Me</a>
       </div>
       <div class="hero-stats">
@@ -561,59 +563,59 @@
 <section class="projects" id="projects">
   <div class="section-center">
     <div class="section-label">Selected Projects</div>
-    <h2 class="section-title">AI & ML <em>Work</em></h2>
+    <h2 class="section-title">Business decisions <em>&amp; applied AI</em></h2>
   </div>
   <div class="proj-grid">
-    <div class="proj-card">
+    <a class="proj-card proj-link" href="projects/capacity-planning.html">
       <div class="proj-num">01</div>
+      <div class="proj-org">Amazon Business · Case study</div>
+      <div class="proj-title">Proposal Team Capacity Planning</div>
+      <div class="proj-desc">Can the team accept one more proposal? I built a Python prototype to estimate weekly capacity. Try a staffing change and see which deadlines are at risk.</div>
+      <div class="proj-tags"><span class="proj-tag">Python</span><span class="proj-tag">Forecasting</span><span class="proj-tag">Scenario analysis</span><span class="proj-tag">Backtesting</span></div>
+      <div class="proj-more">Compare planning scenarios →</div>
+    </a>
+    <a class="proj-card proj-link" href="projects/deal-engine.html">
+      <div class="proj-num">02</div>
+      <div class="proj-org">Amazon Business · Case study</div>
+      <div class="proj-title">Deal Engine: Bid/No-Bid AI Agent</div>
+      <div class="proj-desc">I interviewed proposal managers and embedded catalog matching into bid review. See how one mandatory requirement can change a recommendation despite a high score.</div>
+      <div class="proj-tags"><span class="proj-tag">AI Agents</span><span class="proj-tag">Amazon Quick</span><span class="proj-tag">Salesforce</span><span class="proj-tag">Python</span></div>
+      <div class="proj-more">Test a bid decision →</div>
+    </a>
+    <a class="proj-card proj-link" href="projects/leadership-dashboards.html">
+      <div class="proj-num">03</div>
+      <div class="proj-org">Amazon Business · Case study</div>
+      <div class="proj-title">Leadership Dashboards</div>
+      <div class="proj-desc">I built dashboards for senior leaders to review win rates, capability gaps and team capacity. Explore a sample report and the decisions behind each metric.</div>
+      <div class="proj-tags"><span class="proj-tag">Amazon Quick</span><span class="proj-tag">SQL</span><span class="proj-tag">Metric design</span><span class="proj-tag">Executive reporting</span></div>
+      <div class="proj-more">Explore the report →</div>
+    </a>
+    <a class="proj-card proj-link" href="projects/draftrfx.html">
+      <div class="proj-num">04</div>
+      <div class="proj-org">Amazon Business · Case study</div>
+      <div class="proj-title">DraftRFx: RFx Response Agent</div>
+      <div class="proj-desc">I built a retrieval tool that ranks past answers and writes approved responses into the original questionnaire. Try selecting an answer as the reviewer.</div>
+      <div class="proj-tags"><span class="proj-tag">BM25</span><span class="proj-tag">Retrieval</span><span class="proj-tag">Python</span><span class="proj-tag">Excel automation</span></div>
+      <div class="proj-more">Review a draft →</div>
+    </a>
+    <div class="proj-card">
+      <div class="proj-num">05</div>
       <div class="proj-title">Knowledge Distillation & In-Context Learning in LLMs</div>
       <div class="proj-desc">End-to-end evaluation pipeline comparing distilled vs. base LLaMA-3.1 8B models across NLI, sentiment analysis, and QA. Designed robustness metrics revealing accuracy-vs-noise tradeoffs in distilled models.</div>
       <div class="proj-tags"><span class="proj-tag">PyTorch</span><span class="proj-tag">LLaMA-3.1</span><span class="proj-tag">Hugging Face</span><span class="proj-tag">NLP</span></div>
     </div>
     <div class="proj-card">
-      <div class="proj-num">02</div>
+      <div class="proj-num">06</div>
       <div class="proj-title">Multi-Agent Procurement Analytics (UN)</div>
       <div class="proj-desc">Modular LangGraph system with 4 specialized agents for automated data cleaning, EDA, and financial anomaly detection across $3M+ in procurement data from 12 countries.</div>
       <div class="proj-tags"><span class="proj-tag">LangGraph</span><span class="proj-tag">Isolation Forest</span><span class="proj-tag">DBSCAN</span><span class="proj-tag">Multi-Agent AI</span></div>
     </div>
     <div class="proj-card">
-      <div class="proj-num">03</div>
+      <div class="proj-num">07</div>
       <div class="proj-title">Supplier Intelligence Platform (Amazon)</div>
       <div class="proj-desc">Production ETL and XGBoost churn prediction system that scaled platform capacity 3× and drove significant gains in data velocity, precision, and engineering efficiency.</div>
       <div class="proj-tags"><span class="proj-tag">XGBoost</span><span class="proj-tag">AWS</span><span class="proj-tag">ETL</span><span class="proj-tag">Python</span></div>
     </div>
-    <a class="proj-card proj-link" href="projects/deal-engine.html">
-      <div class="proj-num">04</div>
-      <div class="proj-org">Amazon Business · Case study</div>
-      <div class="proj-title">Deal Engine: Bid/No-Bid AI Agent</div>
-      <div class="proj-desc">A bid/no-bid agent in Salesforce, built in under 8 weeks against a ~$500K estimate. Five skills plus a blocker check, so one deal-breaker can't be averaged away. First recommendation in 10 minutes instead of 3 days.</div>
-      <div class="proj-tags"><span class="proj-tag">AI Agents</span><span class="proj-tag">Amazon Quick</span><span class="proj-tag">Salesforce</span><span class="proj-tag">Python</span></div>
-      <div class="proj-more">Overview · Demo · Analysis · SOP →</div>
-    </a>
-    <a class="proj-card proj-link" href="projects/draftrfx.html">
-      <div class="proj-num">05</div>
-      <div class="proj-org">Amazon Business · Case study</div>
-      <div class="proj-title">DraftRFx: RFx Response Agent</div>
-      <div class="proj-desc">Drafts answers to 100+ question RFx questionnaires by ranking 900+ past answers with BM25, then writes approved answers back into the customer's own file. First drafts in ~20 minutes instead of 3–7 days.</div>
-      <div class="proj-tags"><span class="proj-tag">BM25</span><span class="proj-tag">Retrieval</span><span class="proj-tag">Python</span><span class="proj-tag">Excel automation</span></div>
-      <div class="proj-more">Overview · Demo · Analysis · SOP →</div>
-    </a>
-    <a class="proj-card proj-link" href="projects/capacity-planning.html">
-      <div class="proj-num">06</div>
-      <div class="proj-org">Amazon Business · Case study</div>
-      <div class="proj-title">Proposal Team Capacity Planning</div>
-      <div class="proj-desc">A Python prototype that estimates how much more work the team can take on each week and month, from effort, complexity, deadlines, staffing and throughput. Presented to senior management; in backtesting.</div>
-      <div class="proj-tags"><span class="proj-tag">Python</span><span class="proj-tag">Forecasting</span><span class="proj-tag">Scenario analysis</span><span class="proj-tag">Backtesting</span></div>
-      <div class="proj-more">Overview · Demo · Analysis · SOP →</div>
-    </a>
-    <a class="proj-card proj-link" href="projects/leadership-dashboards.html">
-      <div class="proj-num">07</div>
-      <div class="proj-org">Amazon Business · Case study</div>
-      <div class="proj-title">Leadership Dashboards</div>
-      <div class="proj-desc">Amazon Quick dashboards for L8–L10 leaders on RFx win/loss, capability gaps, Participating Addendum cycle time and team capacity, presented to L8 leadership multiple times.</div>
-      <div class="proj-tags"><span class="proj-tag">Amazon Quick</span><span class="proj-tag">SQL</span><span class="proj-tag">Metric design</span><span class="proj-tag">Executive reporting</span></div>
-      <div class="proj-more">Overview · Demo · Analysis · SOP →</div>
-    </a>
   </div>
 </section>
 
@@ -640,7 +642,7 @@
 
 <footer>
   <div class="footer-copy">© 2026 Carina Sun. All rights reserved.</div>
-  <div class="footer-brand">carina-sun.com</div>
+  <div class="footer-brand">carinasun.com</div>
 </footer>
 
 <script>
