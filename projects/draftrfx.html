@@ -9,14 +9,20 @@
 <link rel="stylesheet" href="case.css"/>
 <script src="../js/theme.js"></script>
 <style>
-.q{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;background:var(--cream)}
-.q.on{border-color:var(--accent);background:var(--surface)}
-.qh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;cursor:pointer;font-weight:600}
-.cand{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:10px;border:1px solid var(--line);margin-top:8px;background:var(--surface);cursor:pointer}
-.cand:hover{border-color:var(--accent)}
-.cand input{margin-top:4px;width:18px;height:18px;accent-color:var(--accent);flex:none}
-.cand small{display:block;color:var(--mid);font-size:.78rem}
-mark{background:#efe9ff;color:inherit;border-radius:3px;padding:0 2px}
+.q{border:1px solid var(--grid);border-radius:10px;margin-bottom:10px;background:var(--panel)}
+.q.on{border-color:var(--pri);box-shadow:0 0 0 1px var(--pri)}
+.qh{display:flex;justify-content:space-between;gap:10px;align-items:center;cursor:pointer;font-weight:600;padding:12px 14px;font-size:.92rem}
+.qb{padding:0 14px 12px}
+.cand{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border-radius:8px;border:1px solid var(--grid);margin-top:8px;cursor:pointer;font-size:.88rem;line-height:1.5}
+.cand:hover{border-color:var(--pri)}
+.cand input{margin-top:3px;width:18px;height:18px;accent-color:var(--pri)}
+.cand .meta{display:grid;grid-template-columns:minmax(0,1fr) 90px 44px;gap:8px;align-items:center;font-size:.76rem;color:var(--ink2);margin-top:6px}
+.cand .rel{height:6px;background:var(--soft);border-radius:3px;overflow:hidden}
+.cand .rel i{display:block;height:100%;background:var(--pri)}
+.cand .meta b{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+mark{background:#efe9ff;color:#1a1a2e;border-radius:3px;padding:0 2px}
+.sheet td:first-child,.sheet th:first-child{width:2.2em;color:var(--ink2);text-align:center}
+.sheet td{line-height:1.45}
 </style>
 </head>
 <body>
@@ -69,22 +75,32 @@ mark{background:#efe9ff;color:inherit;border-radius:3px;padding:0 2px}
   <section class="blk" id="demo">
     <div class="lbl">Interactive demo</div>
     <h2>Draft a questionnaire</h2>
-    <p>This runs real BM25 ranking in your browser over a small sample library. Open a question, pick a suggested answer, and see the filled questionnaire build up. You can also type your own question.</p>
+    <p>This runs real BM25 ranking in your browser over a small sample library. Open a question, pick a suggested answer, and watch the customer's file fill in. You can also add your own question.</p>
     <p class="note">Sample library and questions made up for this demo. They are not Amazon content or customer data.</p>
-    <div class="demo">
-      <div class="demo-grid">
-        <div>
-          <h3 style="margin-top:0">Customer questionnaire</h3>
-          <div id="qs"></div>
-          <label for="own" style="margin-top:14px">Or try your own question</label>
-          <div class="row" style="margin-top:6px"><input type="text" id="own" placeholder="e.g. Do you offer next-day delivery?"/><button id="add" type="button">Add</button></div>
-        </div>
-        <div>
-          <h3 style="margin-top:0">Written back to the customer's file</h3>
-          <div class="scroll"><table><thead><tr><th>#</th><th>Question</th><th>Answer</th></tr></thead><tbody id="out"></tbody></table></div>
-          <div class="row"><span class="small" id="done"></span><button class="ghost" id="copy" type="button">Copy answers</button></div>
+    <div class="rpt" id="dr">
+      <div class="rpt-h">
+        <div><h3>Questionnaire draft · Sample RFx</h3><p>Top 5 library answers per question · a reviewer approves every answer</p></div>
+        <div style="min-width:220px"><div class="row small" style="margin:0 0 4px"><span>Progress</span><b id="done"></b></div><div style="height:8px;background:var(--soft);border-radius:3px;overflow:hidden"><span id="prog" style="display:block;height:100%;background:var(--pri);transition:width .3s"></span></div></div>
+      </div>
+      <div class="rpt-b">
+        <div class="grid2">
+          <div class="pnl">
+            <h4>Review suggestions</h4>
+            <p class="sub">Select a question, then choose the best answer.</p>
+            <div class="legend"><span class="st ok">✓ Answered</span><span class="st open">○ Open</span><span><i style="background:var(--pri)"></i>Relevance (BM25, relative to the best match)</span><span><i class="hl"></i>Words matched to the question</span></div>
+            <div id="qs"></div>
+            <label for="own" style="margin-top:14px">Add your own question</label>
+            <div class="row" style="margin-top:6px"><input type="text" id="own" placeholder="e.g. Do you offer next-day delivery?"/><button id="add" type="button">Add</button></div>
+          </div>
+          <div class="pnl">
+            <h4>Customer's file, filled in</h4>
+            <p class="sub">Approved answers are written into the original layout</p>
+            <div class="scroll"><table class="sheet"><thead><tr><th>#</th><th>Question</th><th>Answer</th><th>Status</th></tr></thead><tbody id="out"></tbody></table></div>
+            <div class="row" style="margin-top:12px"><span class="small">Copies every question with its answer</span><button class="ghost" id="copy" type="button">Copy answers</button></div>
+          </div>
         </div>
       </div>
+      <div class="tip" id="dr-tip" role="tooltip"></div>
     </div>
   </section>
 
@@ -195,15 +211,19 @@ const N=docs.length,avg=docs.reduce((a,d)=>a+d.length,0)/N,df={};
 docs.forEach(d=>new Set(d).forEach(w=>df[w]=(df[w]||0)+1));
 function bm25(q){const qt=tok(q),k1=1.5,b=.75;return docs.map((d,i)=>{let s=0;qt.forEach(w=>{if(!df[w])return;const f=d.filter(x=>x===w).length;if(!f)return;const idf=Math.log(1+(N-df[w]+.5)/(df[w]+.5));s+=idf*f*(k1+1)/(f+k1*(1-b+b*d.length/avg))});return{i,s,hit:qt.filter(w=>d.includes(w))}}).filter(r=>r.s>0).sort((a,b)=>b.s-a.s).slice(0,5)}
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id),root=$('dr'),tip=$('dr-tip');
+const show=(e,h)=>{tip.innerHTML=h;tip.style.opacity=1;const r=tip.getBoundingClientRect();let x=e.clientX+14,y=e.clientY+14;if(x+r.width>innerWidth-8)x=e.clientX-r.width-14;if(y+r.height>innerHeight-8)y=e.clientY-r.height-14;tip.style.left=x+'px';tip.style.top=y+'px'};
+root.addEventListener('pointermove',e=>{const t=e.target.closest('[data-tip]');t?show(e,t.dataset.tip):tip.style.opacity=0});
+root.addEventListener('pointerleave',()=>tip.style.opacity=0);
 const st=QS.map(q=>({q,pick:null}));let open=0;
-const $=id=>document.getElementById(id);
 function hl(text,hits){return esc(text).replace(/[A-Za-z0-9-]+/g,w=>hits.includes(tok(w)[0])?`<mark>${w}</mark>`:w)}
+const chip=x=>x.pick!==null?'<span class="st ok">✓ Answered</span>':'<span class="st open">○ Open</span>';
 function draw(){
-  $('qs').innerHTML=st.map((x,n)=>{const res=n===open?bm25(x.q):[];return `<div class="q ${n===open?'on':''}"><div class="qh" data-n="${n}" role="button" tabindex="0"><span>${n+1}. ${esc(x.q)}</span><span class="pill ${x.pick!==null?'ok':'warn'}">${x.pick!==null?'Answered':'Open'}</span></div>${n===open?(res.length?res.map(r=>`<label class="cand"><input type="radio" name="p${n}" value="${r.i}" ${x.pick===r.i?'checked':''}/><span>${hl(LIB[r.i][1],r.hit)}<small>Library question: ${esc(LIB[r.i][0])} · BM25 ${r.s.toFixed(2)}</small></span></label>`).join(''):'<p class="small" style="margin-top:8px">No library answer matches. A reviewer would write this one, then add it to the library.</p>'):''}</div>`}).join('');
-  document.querySelectorAll('.qh').forEach(h=>{const go=()=>{open=+h.dataset.n;draw()};h.addEventListener('click',go);h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
-  document.querySelectorAll('.cand input').forEach(r=>r.addEventListener('change',()=>{st[open].pick=+r.value;const nx=st.findIndex(x=>x.pick===null);if(nx>=0)open=nx;draw()}));
-  $('out').innerHTML=st.map((x,n)=>`<tr><td>${n+1}</td><td>${esc(x.q)}</td><td>${x.pick!==null?esc(LIB[x.pick][1]):'<span class="small">Waiting for review</span>'}</td></tr>`).join('');
-  const d=st.filter(x=>x.pick!==null).length;$('done').textContent=`${d} of ${st.length} answered`;
+  $('qs').innerHTML=st.map((x,n)=>{const res=n===open?bm25(x.q):[],top=res.length?res[0].s:1;return `<div class="q ${n===open?'on':''}"><div class="qh" data-n="${n}" role="button" tabindex="0" aria-expanded="${n===open}"><span>${n+1}. ${esc(x.q)}</span>${chip(x)}</div>${n===open?`<div class="qb">${res.length?res.map((r,k)=>`<label class="cand"><input type="radio" name="p${n}" value="${r.i}" ${x.pick===r.i?'checked':''}/><span>${hl(LIB[r.i][1],r.hit)}<span class="meta"><span>Match ${k+1} · from "${esc(LIB[r.i][0])}"</span><span class="rel" data-tip="<b>Relevance</b>BM25 ${r.s.toFixed(2)}, ${Math.round(r.s/top*100)}% of the best match"><i style="width:${r.s/top*100}%"></i></span><b>${r.s.toFixed(2)}</b></span></span></label>`).join(''):'<p class="small" style="margin:4px 0 0">No library answer matches. A reviewer writes this one, and it is added to the library.</p>'}</div>`:''}</div>`}).join('');
+  document.querySelectorAll('#dr .qh').forEach(h=>{const go=()=>{open=+h.dataset.n;draw()};h.addEventListener('click',go);h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+  document.querySelectorAll('#dr .cand input').forEach(r=>r.addEventListener('change',()=>{st[open].pick=+r.value;const nx=st.findIndex(x=>x.pick===null);if(nx>=0)open=nx;draw()}));
+  $('out').innerHTML=st.map((x,n)=>`<tr><td>${n+1}</td><td>${esc(x.q)}</td><td>${x.pick!==null?esc(LIB[x.pick][1]):'<span class="small">Waiting for review</span>'}</td><td>${chip(x)}</td></tr>`).join('');
+  const d=st.filter(x=>x.pick!==null).length;$('done').textContent=`${d} of ${st.length} answered`;$('prog').style.width=(d/st.length*100)+'%';
 }
 $('add').addEventListener('click',()=>{const v=$('own').value.trim();if(!v)return;st.push({q:v,pick:null});open=st.length-1;$('own').value='';draw()});
 $('own').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('add').click()}});
